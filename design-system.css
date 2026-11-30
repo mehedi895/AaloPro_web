@@ -311,3 +311,9 @@ p,blockquote{ text-wrap:pretty }
 .home-page .hero-actions,.detail-actions{align-items:center}
 @media(prefers-reduced-motion:reduce){.google-play-link{transition:none}.google-play-link:hover,.google-play-link:active{transform:none}}
 @media(forced-colors:active){.google-play-link{outline:1px solid LinkText}.google-play-link:focus-visible{outline:3px solid Highlight}}
+
+/* Current Bangladesh pilot on the main website. */
+.home-page .bangladesh-pilot h2{font:var(--heading-4);max-inline-size:680px}
+.home-page .bangladesh-pilot>p:not(.section-kicker){font:var(--body-3);max-inline-size:72ch;margin:24px auto 0}
+.home-page .bangladesh-pilot .button{margin-block-start:24px}
+.footer-bangladesh{font:var(--body-6);margin-block-end:16px}

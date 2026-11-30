@@ -226,3 +226,14 @@ Modern Web Guidance: native links handle navigation without JavaScript; meaningf
 Validation: the 80-file static build, JavaScript syntax check and Wrangler dry run passed. JSON-LD and local asset references validated on all five updated pages. Desktop and 320/390 px mobile checks confirmed the simplified homepage hero, no horizontal overflow and 24 px clearance above the mobile hero image. The AaloApp badge and pricing link share a vertical center when side by side; they wrap at narrow widths. Keyboard focus, store navigation and mobile-menu Escape behavior were checked.
 
 Published to `aalopro.com` via the existing `red-snow-e6ee` Worker as version `b8625849-9874-4db9-bea8-1f5c4b56f6c1`. All eight uploaded pages/assets were verified byte for byte against `dist/`, and the live homepage was checked visually.
+
+
+## AaloPro Bangladesh and language versions — 30 November 2026
+
+Renamed the Foundation page to AaloPro Bangladesh and added the Kishoreganj and Pirojpur pilot: a target of reaching 50,000 parents by June 2027, planned evaluation of children's educational progress, and planned expansion across Bangladesh during July–December 2027. These are future targets, not reported results. Bangladesh services are provided by AALO PRO LTD, incorporated in Bangladesh, with its head office in Banani, Dhaka, and a subsidiary of AALO PRO PTE LTD, Singapore.
+
+The complete English page is at https://aalopro.com/bangladesh/en/ and the Bangla page remains at https://aalopro.com/bangladesh/. Header links throughout the main website and the homepage pilot link open the English version. Both pages include a native Bangla/English language switch with a current-language indicator; switching works with keyboard navigation and does not require JavaScript. Each page has translated metadata and image descriptions, its own canonical URL and reciprocal language alternatives. The sitemap includes both versions. Legacy Foundation page URLs permanently redirect to the Bangla page.
+
+The build includes both language pages and `_redirects`. The production deployment on Worker `red-snow-e6ee` is version `a9863c08-e0c7-4333-b1b7-6192c6e247d2`. The separate `sweet-poetry-0acd` Worker was not changed.
+
+Validation: static builds and deployment dry runs passed; local assets, anchors, language metadata and JSON-LD were checked. Browser checks covered mobile and desktop layouts, English at 320, 390, 768 and 1440px, and keyboard switching in both directions. Live pages matched the published builds, and all three legacy Foundation page URL variants returned HTTP 301 to `/bangladesh/`.

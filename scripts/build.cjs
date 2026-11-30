@@ -3,7 +3,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'dist');
 const files = [
-  'foundation/index.html', 'foundation/foundation.css', 'no-script.css', '_headers',
+  'bangladesh/index.html', 'bangladesh/en/index.html', 'bangladesh/bangladesh.css', '_redirects', 'foundation/index.html', 'foundation/foundation.css', 'no-script.css', '_headers',
   'index.html', '404.html', 'aaloapp/index.html', 'aalodot/index.html', 'terms/index.html', 'privacy/index.html',
   'styles.css', 'design-system.css', 'product-pages.css', 'legal-pages.css', 'script.js', 'analytics.js', 'analytics-consent.css', 'robots.txt', 'sitemap.xml',
   'assets/bulb.svg', 'assets/favicon.svg', 'assets/flags/singapore.svg',

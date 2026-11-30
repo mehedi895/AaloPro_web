@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const base = process.argv[2] || 'http://127.0.0.1:8080/';
 const output = process.env.AALOPRO_VERIFY_OUTPUT || path.join(root, 'reports/modern-web-2026-11-16/after');
-const routes = ['', 'aaloapp/', 'aalodot/', 'terms/', 'privacy/', 'foundation/'];
+const routes = ['', 'aaloapp/', 'aalodot/', 'terms/', 'privacy/', 'bangladesh/'];
 const result = { date: '2026-11-16', base, pages: [], consentKeyboard: [], noJavaScript: [], errors: [] };
 fs.mkdirSync(output, { recursive: true });
 (async () => {
@@ -42,10 +42,10 @@ fs.mkdirSync(output, { recursive: true });
     assert.deepEqual(state.brokenFragments, []);
     assert.equal(state.h1Count, 1);
     assert.equal(state.canonical, 'https://aalopro.com/' + route);
-    if (route !== 'foundation/') {
+    if (route !== 'bangladesh/') {
      const headerLink = page.locator('.header-cta');
-     assert.ok((await headerLink.innerText()).includes('AaloPro Foundation'));
-     assert.ok((await headerLink.getAttribute('href')).endsWith('foundation/index.html'));
+     assert.ok((await headerLink.innerText()).includes('AaloPro Bangladesh'));
+     assert.ok((await headerLink.getAttribute('href')).endsWith('bangladesh/en/'));
      if (width <= 960) {
       assert.ok(await headerLink.isVisible());
       const headerBoxes = await page.locator('.header-brand,.header-cta,.menu-toggle').evaluateAll(nodes => nodes.map(n => { const r = n.getBoundingClientRect(); return { left: r.left, right: r.right }; }));
@@ -81,7 +81,7 @@ fs.mkdirSync(output, { recursive: true });
     await context.close();
    }
   }
-  for (const route of ['', 'foundation/']) {
+  for (const route of ['', 'bangladesh/']) {
    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
    const page = await context.newPage(); await page.goto(new URL(route, base).href, { waitUntil: 'networkidle' });
    let obscured = [];
@@ -99,13 +99,13 @@ fs.mkdirSync(output, { recursive: true });
    assert.deepEqual(obscured, [], `Consent hides focus: ${route}`);
    await context.close();
   }
-  for (const route of ['', 'foundation/']) {
+  for (const route of ['', 'bangladesh/']) {
    const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 900 } });
    const page = await context.newPage(); await page.goto(new URL(route, base).href);
    const nav = page.locator(route ? '.foundation-nav' : '#navigation');
    assert.ok(await nav.isVisible());
-   if (!route) { await page.locator('.header-cta').click(); assert.ok(page.url().includes('/foundation/')); }
-   else { await page.getByRole('link', { name: 'মূল AaloPro ওয়েবসাইট' }).click(); assert.ok(!page.url().includes('/foundation/')); }
+   if (!route) { await page.locator('.header-cta').click(); assert.ok(page.url().includes('/bangladesh/')); }
+   else { await page.getByRole('link', { name: 'মূল AaloPro ওয়েবসাইট' }).click(); assert.ok(!page.url().includes('/bangladesh/')); }
    result.noJavaScript.push({ route, navigation: 'passed' });
    await context.close();
   }
