@@ -237,3 +237,16 @@ The complete English page is at https://aalopro.com/bangladesh/en/ and the Bangl
 The build includes both language pages and `_redirects`. The production deployment on Worker `red-snow-e6ee` is version `a9863c08-e0c7-4333-b1b7-6192c6e247d2`. The separate `sweet-poetry-0acd` Worker was not changed.
 
 Validation: static builds and deployment dry runs passed; local assets, anchors, language metadata and JSON-LD were checked. Browser checks covered mobile and desktop layouts, English at 320, 390, 768 and 1440px, and keyboard switching in both directions. Live pages matched the published builds, and all three legacy Foundation page URL variants returned HTTP 301 to `/bangladesh/`.
+
+
+## Bangladesh pilot map and new vision — 30 November 2026
+
+The Bangla and English Bangladesh pages now include a district map identifying Kishoreganj in Dhaka division and Pirojpur in Barishal division. Numbered callouts and a matching text legend distinguish the locations without relying on colour alone. The map uses local SVG geometry, translated labels and screen reader descriptions, and requires no JavaScript or external map service. Legacy Foundation URLs still redirect to the Bangla Bangladesh page.
+
+District boundaries: Bangladesh Bureau of Statistics / OCHA ROAP via [geoBoundaries](https://www.geoboundaries.org/api/current/gbOpen/BGD/ADM2/), dataset `BGD-ADM2-16705992` (2020 boundaries), [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/). Geometry was projected, simplified and coloured for display. The source metadata, license and map are in `assets/maps/`, and attribution is visible beneath the map. Division names were checked against the [Kishoreganj District Judiciary](https://kishoreganj.judiciary.gov.bd/en/menu/page/history-of-district-judiciary) and [Bangladesh Police](https://www.police.gov.bd/en/barisal_range).
+
+The homepage now leads with “A personal AI tutor. For the next billion students.” Its introduction, About section, learning goals, benefits, FAQ and search/social metadata reflect the founder's vision: affordable, offline, adaptive learning in native languages, starting in emerging markets, with a focus on measurable improvement in reading, writing and mathematics. Existing participation figures are identified as reach, and the Bangladesh pilot is described as the planned evaluation of educational impact. Product availability, pricing, the Google Play action and full page hero are retained.
+
+Validation: the 87-file build and publishing dry run passed. Fifteen page/viewport checks covered the homepage and both translations at 320, 390, 768, 1024 and 1440 px, with no horizontal overflow, duplicate IDs or browser errors. Checked map labels, 100 local file references, structured data, all 64 district shapes and the two highlighted districts. Language switching and the map work without JavaScript. Live checks confirmed the seven updated pages/assets on both hosts and both legacy Foundation redirects. Evidence is in `reports/map-and-vision-2026-11-30/`.
+
+Published to `aalopro.com` (`red-snow-e6ee`) as version `666be06b-c840-4db0-85b3-5332e398f5f1`, and to `sweet-poetry-0acd.mehedi-f58.workers.dev` as version `9288219f-df9f-4a3f-87fc-0d8527aa733d`. The latter is now synchronized with the current website, including the earlier Bangladesh language pages and Google Play download updates.

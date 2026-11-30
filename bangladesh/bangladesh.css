@@ -141,3 +141,32 @@
 }
 @media(prefers-reduced-motion:reduce){.language-switch a{transition:none}.language-switch a:active{transform:none}}
 @media(forced-colors:active){.language-switch{border-color:CanvasText}.language-switch a[aria-current=page]{background:Highlight;color:HighlightText}.language-switch a:focus-visible{outline-color:Highlight}}
+
+/* A local district map stays available without a mapping service or JavaScript. */
+.pilot-locations{padding-block:64px;background:var(--foundation-mint)}
+.pilot-map-layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:48px}
+.pilot-map-copy{max-inline-size:440px}
+.pilot-map-intro{font-size:1.125rem;line-height:1.75rem;margin-block-start:24px;text-wrap:pretty}
+.pilot-location-list{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:24px}
+.pilot-location-list li{display:flex;align-items:center;gap:16px}
+.pilot-location-number{display:grid;place-items:center;flex:none;inline-size:48px;block-size:48px;border:1px solid #665100;border-radius:50%;background:var(--yellow);color:#173d3a;font:var(--heading-5)}
+.pilot-location-number-coral{background:#ea7a63;border-color:#842e25;border-radius:8px}
+.pilot-location-list h3{font-size:1.5rem;line-height:2rem;font-weight:600}
+.pilot-location-list p{font-size:1rem;line-height:1.5rem;margin-block-start:4px}
+.pilot-map-figure{margin:0;min-inline-size:0}
+.pilot-map{display:block;inline-size:100%;block-size:auto;overflow:visible}
+.pilot-map-country{font-size:24px;font-weight:600;fill:#173d3a}
+.pilot-map-compass,.pilot-map-connector{fill:none;stroke:#173d3a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pilot-map-direction{font-size:20px;font-weight:600;fill:#173d3a}
+.pilot-map-label{fill:#fff;stroke:#bdcfc6;stroke-width:1}
+.pilot-map-district{font-size:24px;font-weight:600;fill:#173d3a}
+.pilot-map-marker{fill:#ffca08;stroke:#173d3a;stroke-width:2}
+.pilot-map-marker-coral{fill:#ea7a63}
+.pilot-map-marker-text{font-size:20px;font-weight:700;fill:#173d3a;text-anchor:middle;dominant-baseline:central}
+.pilot-map-figure figcaption{font-size:.875rem;line-height:1.25rem;padding-inline:32px}
+.pilot-map-source{font-size:.75rem;line-height:1rem;margin-block-start:8px}
+.pilot-map-source a{text-decoration:underline;text-underline-offset:2px}
+.pilot-map-source a:hover{color:var(--foundation-coral)}
+@media(max-width:900px){.pilot-map-layout{grid-template-columns:1fr;gap:24px}.pilot-map-copy{max-inline-size:680px}.pilot-map-figure{inline-size:min(100%,640px);justify-self:center}}
+@media(max-width:760px){.pilot-locations{padding-block:48px}.pilot-map-figure figcaption{padding-inline:0}}
+@media(forced-colors:active){.pilot-map{forced-color-adjust:none}.pilot-location-number{background:Canvas;color:CanvasText;border-color:CanvasText}.pilot-map-source a:hover{color:LinkText}}

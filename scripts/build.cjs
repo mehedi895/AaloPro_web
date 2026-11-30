@@ -7,6 +7,7 @@ const files = [
   'index.html', '404.html', 'aaloapp/index.html', 'aalodot/index.html', 'terms/index.html', 'privacy/index.html',
   'styles.css', 'design-system.css', 'product-pages.css', 'legal-pages.css', 'script.js', 'analytics.js', 'analytics-consent.css', 'robots.txt', 'sitemap.xml',
   'assets/bulb.svg', 'assets/favicon.svg', 'assets/flags/singapore.svg',
+  'assets/maps/bangladesh-pilot.svg', 'assets/maps/bangladesh-map-source.json', 'assets/maps/LICENSE.txt',
   'assets/icons/bootstrap-icons-LICENSE.txt',
   'assets/brand/aalopro-gold.png', 'assets/brand/aalopro-footer-yellow.png', 'assets/brand/aalopro-header.png', 'assets/brand/aalopro-header-yellow.png', 'assets/brand/aalopro-header-transparent.png', 'assets/brand/aalodot-logo-transparent.png', 'assets/brand/aaloapp-logo-transparent.png',
   'assets/flags/bangladesh.png', 'assets/flags/pakistan.svg', 'assets/flags/indonesia.svg',

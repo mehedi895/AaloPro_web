@@ -1,0 +1,10 @@
+Bangladesh district map
+
+Source: Bangladesh Bureau of Statistics (BBS), OCHA ROAP, via geoBoundaries.
+Boundary dataset: BGD-ADM2-16705992, representing 2020.
+License: Creative Commons Attribution 3.0 IGO (CC BY 3.0 IGO).
+https://creativecommons.org/licenses/by/3.0/igo/
+Source: https://www.geoboundaries.org/api/current/gbOpen/BGD/ADM2/
+Original source: https://data.humdata.org/dataset/administrative-boundaries-of-bangladesh-as-of-2015
+
+Adapted for AaloPro: projection, simplification, rounding and colour highlights. No endorsement is implied. See bangladesh-map-source.json for the versioned download URL and transformation details.
