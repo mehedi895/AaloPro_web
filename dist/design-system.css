@@ -317,3 +317,14 @@ p,blockquote{ text-wrap:pretty }
 .home-page .bangladesh-pilot>p:not(.section-kicker){font:var(--body-3);max-inline-size:72ch;margin:24px auto 0}
 .home-page .bangladesh-pilot .button{margin-block-start:24px}
 .footer-bangladesh{font:var(--body-6);margin-block-end:16px}
+
+/* The main website shares six global destinations; market detail pages stay linked below. */
+.global-header .header-brand{width:240px}
+.global-header .navigation{gap:32px}
+.global-header .nav-links{gap:24px;margin-inline-start:auto}
+.global-header .nav-actions{flex:none}
+@media(min-width:961px){.global-header .nav-actions{display:none}}
+@media(min-width:961px) and (max-width:1100px){.global-header .header-brand{width:200px}.global-header .navigation{gap:24px}.global-header .nav-links{gap:16px;font-size:1rem}}
+@media(max-width:960px){.global-header .nav-links{margin-inline-start:0}.global-header .header-brand{width:220px}.global-header .navigation{gap:16px}}
+@media(max-width:720px){.global-header .header-brand{width:194px}}
+@media(max-width:374px){.global-header .header-brand{width:172px}}

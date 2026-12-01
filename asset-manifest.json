@@ -378,6 +378,99 @@
       "file": "assets/responsive/google-play-badge-600.webp",
       "bytes": 20692,
       "sha256": "72cc08dbd30ab21f105a79d7514e50245dcff934097edecf20770a69b14d155b"
+    },
+    {
+      "file": "assets/flags/bangladesh.svg",
+      "bytes": 156,
+      "sha256": "453b90fee62df5770d9610e8ba99e047f63f986a027cc071f2a90d79c8012150",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Bangladesh.svg",
+      "processing": "Unmodified SVG, downloaded 1 December 2026; rendered at its original aspect ratio."
+    },
+    {
+      "file": "assets/flags/vietnam.svg",
+      "bytes": 283,
+      "sha256": "175120e06bb95dda22133758395f352acb46433ff81eee449326db54e78af2c4",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Vietnam.svg",
+      "processing": "Unmodified SVG, downloaded 1 December 2026; rendered at its original aspect ratio."
+    },
+    {
+      "file": "assets/flags/philippines.svg",
+      "bytes": 892,
+      "sha256": "b0010e0b5f5945506e98b76f3469faf964c1ce30de75673186d303f9112b5454",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Philippines.svg",
+      "processing": "Unmodified SVG, downloaded 1 December 2026; rendered at its original aspect ratio."
+    },
+    {
+      "file": "assets/icons/advantages.svg",
+      "bytes": 3078,
+      "sha256": "95d7dc9d7b561c0c7a7f8373ea4ff1e2a04fd0a6a8de5ff2c229935a99d144e6",
+      "source": "https://github.com/phosphor-icons/core",
+      "license": "MIT",
+      "processing": "Phosphor duotone paths retained; accent layer changed to AaloPro yellow. Four symbols: wifi-slash, hand-coins, sliders-horizontal, book-open-text."
+    },
+    {
+      "file": "assets/icons/phosphor-icons-LICENSE.txt",
+      "bytes": 1071,
+      "sha256": "b5b1f1da112d18ea2147decfd48ddc1bf2b5aeb6c265381579340e95b15a2bb2",
+      "source": "https://github.com/phosphor-icons/core",
+      "license": "MIT",
+      "processing": "Unmodified Phosphor Icons MIT license."
+    },
+    {
+      "file": "assets/products/aaloapp-enhanced-20261201.png",
+      "bytes": 1945350,
+      "sha256": "777eb77797c6df846571fcddaa09b442874761843ec3c858512726587e346d98",
+      "source": "User-supplied AaloApp.png",
+      "processing": "Enhanced with the built-in image editing tool for sharper product detail and text. Source composition retained; 1254 \u00d7 1254. Prompt and source information: assets/products/enhancement-20261201.json."
+    },
+    {
+      "file": "assets/responsive/aaloapp-enhanced-20261201-480.webp",
+      "bytes": 80292,
+      "sha256": "1bbc9fefe5832d2258719cfde650731b118afb199e1b2708db3ae1c1a8d408fc",
+      "source": "assets/products/aaloapp-enhanced-20261201.png",
+      "processing": "Full-canvas responsive resize, WebP quality 96, smart chroma subsampling. No cropping or additional sharpening."
+    },
+    {
+      "file": "assets/responsive/aaloapp-enhanced-20261201-800.webp",
+      "bytes": 174788,
+      "sha256": "4ad69e6c72e4349c001214ff530be0c8f7c41e5987cf534625911686a661f26e",
+      "source": "assets/products/aaloapp-enhanced-20261201.png",
+      "processing": "Full-canvas responsive resize, WebP quality 96, smart chroma subsampling. No cropping or additional sharpening."
+    },
+    {
+      "file": "assets/responsive/aaloapp-enhanced-20261201-1254.webp",
+      "bytes": 332762,
+      "sha256": "b8ad45fab03be19ca2b62dfe6b0cd9baaac9a2ef9c68e5f7e0f2fbb5814aa18f",
+      "source": "assets/products/aaloapp-enhanced-20261201.png",
+      "processing": "Full-canvas responsive resize, WebP quality 96, smart chroma subsampling. No cropping or additional sharpening."
+    },
+    {
+      "file": "assets/products/aalodot-enhanced-20261201.png",
+      "bytes": 1909652,
+      "sha256": "69f79c074a0351b7c35dd7cad21ccc8434189c40d3bb0a0fbdb84e3216a34575",
+      "source": "User-supplied AaloDot.jpeg",
+      "processing": "Enhanced with the built-in image editing tool for sharper product detail and text. Source composition retained; 1254 \u00d7 1254. Prompt and source information: assets/products/enhancement-20261201.json."
+    },
+    {
+      "file": "assets/responsive/aalodot-enhanced-20261201-480.webp",
+      "bytes": 60664,
+      "sha256": "8c3b82dbed034af12834f550c76fff6f4e7947f6add6a2d7812e570491de550d",
+      "source": "assets/products/aalodot-enhanced-20261201.png",
+      "processing": "Full-canvas responsive resize, WebP quality 96, smart chroma subsampling. No cropping or additional sharpening."
+    },
+    {
+      "file": "assets/responsive/aalodot-enhanced-20261201-800.webp",
+      "bytes": 131226,
+      "sha256": "5828de6e6b9cd1730aed4f19713207dc4f54f4e33bee282bfcfde87a4243e8ba",
+      "source": "assets/products/aalodot-enhanced-20261201.png",
+      "processing": "Full-canvas responsive resize, WebP quality 96, smart chroma subsampling. No cropping or additional sharpening."
+    },
+    {
+      "file": "assets/responsive/aalodot-enhanced-20261201-1254.webp",
+      "bytes": 269504,
+      "sha256": "0fce8a37bdf75b5b4bc44b78552578c7bb88d7e074eb0adec909def5c9f80a41",
+      "source": "assets/products/aalodot-enhanced-20261201.png",
+      "processing": "Full-canvas responsive resize, WebP quality 96, smart chroma subsampling. No cropping or additional sharpening."
     }
   ]
 }

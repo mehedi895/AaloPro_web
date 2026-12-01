@@ -1,0 +1,17 @@
+{
+  "method": "Built-in image_gen edit tool",
+  "date": "2026-12-01",
+  "outputDimensions": "1254 \u00d7 1254 for each enhanced master (the tool retained the source dimensions).",
+  "images": [
+    {
+      "source": "AaloApp.png (user-supplied original)",
+      "output": "assets/products/aaloapp-enhanced-20261201.png",
+      "prompt": "Use case: precise-object-edit. Faithful high-resolution restoration of the supplied square product marketing image for the AaloPro website. Enhance it to a crisp 2048 by 2048 square image. Preserve the complete composition and exact layout, all logos and every letter of the original English and Bangla text, all product geometry and controls, the original warm lighting and yellow/black colour identity. Carefully improve edge definition, fine material detail and local contrast on the main product, typography and icons; remove compression noise and muddiness. Retain the intentional soft-focus background and natural gradients. Avoid sharpening halos, crunchy textures, oversaturation, added objects, altered wording, extra labels, cropping, a new layout or watermarks. This is a conservative restoration, not a redesign. Do not rewrite or invent any text. Preserve the Miss ALO character's face, braid, outfit and gesture, the entire phone UI, and the exact AaloApp wordmark and 'Your tutor, on your phone.' tagline. Prioritise legibility of the small feature captions without changing them."
+    },
+    {
+      "source": "AaloDot.jpeg (user-supplied original)",
+      "output": "assets/products/aalodot-enhanced-20261201.png",
+      "prompt": "Use case: precise-object-edit. Faithful high-resolution restoration of the supplied square product marketing image for the AaloPro website. Enhance it to a crisp 2048 by 2048 square image. Preserve the complete composition and exact layout, all logos and every letter of the original English and Bangla text, all product geometry and controls, the original warm lighting and yellow/black colour identity. Carefully improve edge definition, fine material detail and local contrast on the main product, typography and icons; remove compression noise and muddiness. Retain the intentional soft-focus background and natural gradients. Avoid sharpening halos, crunchy textures, oversaturation, added objects, altered wording, extra labels, cropping, a new layout or watermarks. This is a conservative restoration, not a redesign. Do not rewrite or invent any text. Preserve the friendly yellow AaloDot body, eyes, smile, all three top controls, speaker mesh, status light and the two AaloPro logos. Keep the exact AaloDot wordmark and 'Your Little AI Learning Buddy' tagline, all feature annotations, connecting lines and the handwritten greeting."
+    }
+  ]
+}

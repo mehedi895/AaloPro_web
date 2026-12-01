@@ -2,9 +2,37 @@
 
 Recovered on 16 October 2026 after the working files were accidentally deleted. The latest layout was reconstructed from this task's edit history, with the surviving original brand images, generated artwork, phone cutout, flags, and Git-backed testimonial portraits. The downloaded Nunito Sans and Kalam fonts and Singapore flag match the original file hashes.
 
+## Homepage redesign — 1 December 2026 (published)
+
+The homepage now positions AaloPro as a Singapore based AI education company for the next billion students. It retains the original logo, yellow/black/white palette and Manrope typography. At the founder’s follow-up request, the full-width banner reuses the existing child-with-AaloDot image; app screenshots have been removed. The exact requested headline, short supporting copy and two actions remain.
+
+Immediately below the hero, five local SVG flags show Bangladesh, Pakistan, Indonesia, Vietnam and the Philippines. Bangladesh is the first launch market; the other four are priority markets. The layout is five across on desktop and three plus two centred on mobile. Four concise advantages lead into AaloApp (available on Android in Bangladesh), planned AaloDot, and a single Bangladesh launch section with the retained participation figures, testimonials and pilot timeline. The main content is approximately 320 words; product details and pricing remain on their existing pages.
+
+The five main English pages share Home / Products / Our Markets / Impact / About Us / Contact navigation. The requested Bangladesh-services legal sentence has been removed from their footers. The Singapore company information and origin line remain.
+
+Source changes: `index.html`, new `homepage.css`, `design-system.css`, `script.js`, the shared header/footer in `aaloapp/index.html`, `aalodot/index.html`, `privacy/index.html`, and `terms/index.html`; three new SVG flags and `asset-manifest.json`; `scripts/build.cjs` and the homepage/navigation verification scripts. `dist/` is rebuilt from those sources. The founder approved this version for deployment on 1 December 2026. It is published on both existing Cloudflare targets; no GitHub push was performed in this deployment step.
+
+Serve `dist/` over HTTP to review all routes (for example, `python3 -m http.server 8084 --directory dist`). The local review URL is `http://127.0.0.1:8084/`. Browser checks and desktop/mobile screenshots are retained under `reports/global-homepage-2026-12-01/`. The build has 91 files; there is no separate lint command or dependency installation for this static site. JavaScript syntax and Git whitespace checks are used alongside the browser checks.
+
+Verification: the homepage passed 11 responsive widths (320–1440px), flag proportions and layout, store/country/contact links and menu operation. Shared checks covered 30 page/viewport combinations, with no browser errors, missing assets, duplicate IDs or broken fragments. All 362 local references resolved. Product-page and analytics regression checks passed. The homepage had zero automated axe violations at 390 and 1440px. Existing product-page accessibility findings remain: yellow headline accents on white (1.53:1 contrast) and AaloDot’s nested development-status landmark. The wider axe check deliberately reports a failing result for those unchanged issues. Full evidence and modified-file details: `reports/global-homepage-2026-12-01/review-notes.txt` and `checks.json`.
+
+Publication: production `aalopro.com` (`red-snow-e6ee`) is version `1785e1cc-9c52-444c-ba43-320f341b86ec`; `sweet-poetry-0acd.mehedi-f58.workers.dev` is version `6ec95e11-8f0f-4474-bbe8-b84404b21e1a`. The pinned Wrangler 4.162.0 build and both dry runs passed. Fourteen pages/assets on each live host matched `dist/` byte for byte. Live Chrome checks at 1440 and 390px confirmed the AaloDot hero, five flags, removed footer sentence, no horizontal overflow and no browser errors. Evidence: `live-deployment-checks.json`, `live-visual-checks.json` and `live-hero-*.png` in the review report folder.
+
+## Banner, benefit icons and enhanced product images — 1 December 2026
+
+Removed the top “Built in Singapore for emerging markets” banner line at the founder’s request, and changed the secondary hero action to “Explore AaloDot”. The footer origin line remains. “Meet AaloDot” now uses the same solid black button, white label, arrow, spacing and corner radius as “Explore AaloApp”.
+
+Replaced the four homepage benefit icons with a consistent Phosphor duotone SVG set using brand yellow and black. The icons are sharp vector paths, locally hosted in `assets/icons/advantages.svg`, hidden from screen readers beside their visible headings, and adapt to forced colours. The MIT license is bundled. Modern Web Guidance informed the decorative SVG markup, native link behaviour and inherited colour handling.
+
+Enhanced the supplied AaloApp.png and AaloDot.jpeg with the built-in image editing tool for clearer text, product edges and surface detail. The selected masters retain the 1254 × 1254 source dimensions and composition. They are saved as `assets/products/aaloapp-enhanced-20261201.png` and `assets/products/aalodot-enhanced-20261201.png`; exact prompts and source details are in `assets/products/enhancement-20261201.json`. Original artwork is retained. The homepage and both product pages now use new 480, 800 and 1254px WebP variants at quality 96, with the full-resolution source selected on high-density desktop displays. The homepage AaloDot showcase uses the supplied illustrated product overview.
+
+Validation: the 101-file build and whitespace checks passed. Eleven homepage widths (320–1440px) and fifteen product-page/viewport combinations passed layout, image, navigation and no-JavaScript discovery checks. Both product buttons have matching computed styles. Homepage axe checks reported zero violations at 390 and 1440px. High-density checks confirmed both enhanced 1254px product assets load on the homepage and their respective detail pages. The previously documented product-page accessibility findings are unchanged. Local evidence: `reports/banner-icons-images-2026-12-01/`.
+
+Published after the founder’s approval to `aalopro.com` (`red-snow-e6ee`), version `c3bf3176-8dca-4b60-bc9f-68150ae7e8c4`, and to `sweet-poetry-0acd.mehedi-f58.workers.dev`, version `d6a32d7e-4e5e-482c-9266-155e7c971ef9`. The live homepage was checked at 1440 and 390px: the top line is removed, both exploration links work, the yellow/black icons and enhanced product images are present, and the AaloDot product action has the requested black/white styling. No horizontal overflow or browser errors were observed. This source snapshot includes the global homepage redesign and all subsequent approved refinements.
+
 ## Open and build
 
-Open `index.html` in a browser. Keep all extracted files and folders together, including the product and legal page folders and their stylesheets. Website artwork and fonts are local. The source-controlled Google Analytics tag loads only after analytics consent on the production domain. Hosting may inject additional scripts; see the November review below.
+Serve the project folder over HTTP and open the local preview URL. Keep all extracted files and folders together, including the product and legal page folders and their stylesheets. Website artwork and fonts are local. The source-controlled Google Analytics tag loads only after analytics consent on the production domain. Hosting may inject additional scripts; see the November review below.
 
 Run `node scripts/build.cjs` to build `dist/`. The build validates its input files before replacing that generated folder. No dependency installation is needed to use or build the website.
 

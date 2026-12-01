@@ -70,7 +70,7 @@ if ('IntersectionObserver' in window) {
         entry.target.classList.add('is-revealed');
         reveals.unobserve(entry.target);
       }), { threshold: .08 });
-      document.querySelectorAll('.learning-steps,.why,.testimonials,.closing-cta').forEach(section => {
+      document.querySelectorAll('.learning-steps,.why,.testimonials,.closing-cta,.home-advantages,.product-showcase,.about-global').forEach(section => {
         section.classList.add('reveal-once');
         reveals.observe(section);
       });

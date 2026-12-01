@@ -7,7 +7,7 @@ const root = path.resolve(__dirname, '..');
 const base = process.argv[2] || 'http://127.0.0.1:8080/';
 const output = process.env.AALOPRO_VERIFY_OUTPUT || path.join(root, 'reports/modern-web-2026-11-16/after');
 const routes = ['', 'aaloapp/', 'aalodot/', 'terms/', 'privacy/', 'bangladesh/'];
-const result = { date: '2026-11-16', base, pages: [], consentKeyboard: [], noJavaScript: [], errors: [] };
+const result = { date: '2026-12-01', base, pages: [], consentKeyboard: [], noJavaScript: [], accessibilityViolations: [], errors: [] };
 fs.mkdirSync(output, { recursive: true });
 (async () => {
  const browser = await chromium.launch({ channel: 'chrome', headless: true });
@@ -43,14 +43,13 @@ fs.mkdirSync(output, { recursive: true });
     assert.equal(state.h1Count, 1);
     assert.equal(state.canonical, 'https://aalopro.com/' + route);
     if (route !== 'bangladesh/') {
-     const headerLink = page.locator('.header-cta');
-     assert.ok((await headerLink.innerText()).includes('AaloPro Bangladesh'));
-     assert.ok((await headerLink.getAttribute('href')).endsWith('bangladesh/en/'));
+     assert.deepEqual(await page.locator('#navigation a').allTextContents(), ['Home', 'Products', 'Our Markets', 'Impact', 'About Us', 'Contact']);
+     const marketLink = page.locator('#navigation a').filter({ hasText: 'Our Markets' });
+     assert.equal(await marketLink.getAttribute('href'), route ? '/#markets' : '#markets');
      if (width <= 960) {
-      assert.ok(await headerLink.isVisible());
-      const headerBoxes = await page.locator('.header-brand,.header-cta,.menu-toggle').evaluateAll(nodes => nodes.map(n => { const r = n.getBoundingClientRect(); return { left: r.left, right: r.right }; }));
+      const headerBoxes = await page.locator('.header-brand,.menu-toggle').evaluateAll(nodes => nodes.map(n => { const r = n.getBoundingClientRect(); return { left: r.left, right: r.right }; }));
       assert.ok(headerBoxes.every(b => b.left >= 0 && b.right <= width), JSON.stringify(headerBoxes));
-      assert.ok(headerBoxes[0].right <= headerBoxes[1].left + 1 && headerBoxes[1].right <= headerBoxes[2].left + 1, 'Header controls overlap');
+      assert.ok(headerBoxes[0].right <= headerBoxes[1].left + 1, 'Header controls overlap');
       await page.locator('.menu-toggle').focus(); await page.keyboard.press('Enter');
       assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'), 'true');
       await page.keyboard.press('Escape');
@@ -73,7 +72,7 @@ fs.mkdirSync(output, { recursive: true });
        return { violations: r.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.map(n => ({ target: n.target, summary: n.failureSummary })) })), incomplete: r.incomplete.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) })) };
       });
      }
-     if (record.axe) assert.deepEqual(record.axe.violations, [], `Accessibility violations: ${route} ${width}`);
+     if (record.axe?.violations.length) result.accessibilityViolations.push({ route, width, violations: record.axe.violations });
      await page.screenshot({ path: path.join(output, `${route.replace('/', '') || 'home'}-${width}.png`), fullPage: true });
     }
     result.pages.push(record);
@@ -100,16 +99,17 @@ fs.mkdirSync(output, { recursive: true });
    await context.close();
   }
   for (const route of ['', 'bangladesh/']) {
-   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 900 } });
+   const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce', viewport: { width: 390, height: 900 } });
    const page = await context.newPage(); await page.goto(new URL(route, base).href);
    const nav = page.locator(route ? '.foundation-nav' : '#navigation');
    assert.ok(await nav.isVisible());
-   if (!route) { await page.locator('.header-cta').click(); assert.ok(page.url().includes('/bangladesh/')); }
+   if (!route) { await page.getByRole('link', { name: 'Our Markets', exact: true }).first().click(); assert.equal(new URL(page.url()).hash, '#markets'); await page.locator('.market-country[href]').click(); assert.ok(page.url().includes('/bangladesh/en/')); }
    else { await page.getByRole('link', { name: 'মূল AaloPro ওয়েবসাইট' }).click(); assert.ok(!page.url().includes('/bangladesh/')); }
    result.noJavaScript.push({ route, navigation: 'passed' });
    await context.close();
   }
   assert.deepEqual(result.errors, []);
+  assert.deepEqual(result.accessibilityViolations, [], 'Accessibility findings are recorded in checks.json');
  } finally {
   fs.writeFileSync(path.join(output, 'checks.json'), JSON.stringify(result, null, 2));
   await browser.close();

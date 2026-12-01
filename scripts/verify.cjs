@@ -1,103 +1,82 @@
+// Homepage layout and link regression checks. Run against the built local preview.
 const { chromium } = require(process.env.AALOPRO_PLAYWRIGHT_PATH || 'playwright');
 const fs = require('node:fs');
 const path = require('node:path');
+const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
-const url = process.argv[2] || 'http://127.0.0.1:8080/';
-const widths = [1440, 1201, 1024, 721, 640, 480, 390, 320];
-
+const base = process.argv[2] || 'http://127.0.0.1:8080/';
+const widths = [1440, 1201, 1024, 960, 768, 721, 720, 640, 480, 390, 320];
+const output = process.env.AALOPRO_VERIFY_OUTPUT || path.join(root, 'reports/global-homepage-2026-12-01');
 (async () => {
-  const browser = await chromium.launch({ headless: true, channel: 'chrome' });
-  const checks = [];
-  const errors = [];
-  fs.mkdirSync(path.join(root, 'qa'), { recursive: true });
-  try {
-    for (const width of widths) {
-      const page = await browser.newPage({ viewport: { width, height: 950 }, reducedMotion: 'reduce' });
-      page.on('pageerror', error => errors.push({ width, message: error.message }));
-      page.on('response', response => {
-        if (response.status() >= 400) errors.push({ width, url: response.url(), status: response.status() });
-      });
-      const response = await page.goto(url);
-      if (response.status() !== 200) throw new Error(`Preview HTTP ${response.status()}`);
-      await page.evaluate(async () => {
-        await document.fonts.ready;
-        await Promise.all([...document.images].map(async image => {
-          image.loading = 'eager';
-          await image.decode().catch(() => {});
-        }));
-      });
-      const result = await page.evaluate(() => {
-        const intro = document.querySelector('.product-intro');
-        const range = document.createRange();
-        range.selectNodeContents(intro);
-        const origin = getComputedStyle(document.querySelector('.origin'));
-        const cards = [...document.querySelectorAll('.product-card')].map(card => {
-          const purchase = card.querySelector('.product-purchase');
-          const purchaseRect = purchase.getBoundingClientRect();
-          const artwork = card.querySelector('.app-preview,.dot-image').getBoundingClientRect();
-          const features = card.querySelector('.feature-list').getBoundingClientRect();
-          const tiers = card.querySelector('.price-tiers').getBoundingClientRect();
-          const button = purchase.querySelector('.button').getBoundingClientRect();
-          return {
-            prices: [...card.querySelectorAll('.price-tier')].map(tier => ({
-              label: tier.querySelector('dt').innerText,
-              price: tier.querySelector('dd').innerText.replace(/\n/g, ' '),
-              fits: tier.querySelector('dd').scrollWidth <= tier.clientWidth
-            })),
-            fits: purchase.scrollWidth <= purchase.clientWidth,
-            artworkClearance: purchaseRect.top - artwork.bottom,
-            featuresClearance: purchaseRect.top - features.bottom,
-            buttonClear: button.left >= tiers.right - 1 || button.top >= tiers.bottom - 1
-          };
-        });
-        const missingAnchors = [...document.querySelectorAll('a[href^="#"],use[href^="#"]')]
-          .map(el => el.getAttribute('href')).filter(href => href.length > 1 && !document.getElementById(href.slice(1)));
-        return {
-          width: innerWidth,
-          documentWidth: document.documentElement.scrollWidth,
-          missingImages: [...document.images].filter(image => !image.complete || !image.naturalWidth).map(image => image.src),
-          fontsLoaded: document.fonts.check('900 16px Nunito') && document.fonts.check('400 16px Kalam'),
-          missingAnchors,
-          intro: intro.innerText,
-          introSingleLine: range.getClientRects().length === 1,
-          introFits: range.getBoundingClientRect().width <= intro.clientWidth,
-          originWeight: origin.fontWeight,
-          originBottomSpace: origin.marginBottom,
-          contact: document.querySelector('.footer-contact-link').getAttribute('href'),
-          stats: [...document.querySelectorAll('.stat')].map(el => el.innerText.replace(/\n/g, ' ')),
-          teacher: document.querySelectorAll('.testimonial')[1].innerText,
-          cards
-        };
-      });
-      if (result.documentWidth !== width || result.missingImages.length || result.missingAnchors.length || !result.fontsLoaded || !result.introSingleLine || !result.introFits || result.originWeight !== '800' || result.originBottomSpace !== '24px' || result.contact !== 'mailto:help@aalopro.com') throw new Error(JSON.stringify(result));
-      if (result.cards.some(card => !card.fits || !card.buttonClear || card.artworkClearance <= 0 || card.featuresClearance <= 0 || card.prices.some(price => !price.fits))) throw new Error(JSON.stringify(result));
-      if (!result.teacher.includes('Ms. Rabeya') || !result.teacher.includes('Teacher, Dhaka, Bangladesh')) throw new Error('Teacher details mismatch');
-      await page.screenshot({ path: path.join(root, `qa/recovered-${width}.png`), fullPage: true });
-      const triggers = page.locator('[data-app-open]');
-      for (let i = 0; i < await triggers.count(); i++) {
-        const trigger = triggers.nth(i);
-        if (!await trigger.isVisible()) continue;
-        await trigger.click();
-        await page.locator('.app-dialog').waitFor({ state: 'visible', timeout: 3000 });
-        await page.keyboard.press('Escape');
-        await page.locator('.app-dialog').waitFor({ state: 'hidden', timeout: 3000 });
-        if (!await trigger.evaluate(el => document.activeElement === el)) throw new Error('Dialog focus did not return');
-      }
-      result.appPlaceholderAndFocus = true;
-      if (width <= 960) {
-        await page.locator('.menu-toggle').click();
-        if (await page.locator('.menu-toggle').getAttribute('aria-expanded') !== 'true') throw new Error('Menu did not open');
-        await page.locator('#navigation a[href="#products"]').click();
-        if (await page.locator('.menu-toggle').getAttribute('aria-expanded') !== 'false') throw new Error('Menu did not close');
-        result.mobileMenu = true;
-      }
-      checks.push(result);
-      await page.close();
-    }
-    if (errors.length) throw new Error(JSON.stringify(errors));
-    fs.writeFileSync(path.join(root, 'quality-checks.json'), JSON.stringify({ date: '2026-10-16', recovery: true, checks, errors }, null, 2) + '\n');
-    console.log(JSON.stringify({ widths, imageFontAndAnchorChecks: 'passed', layout: 'passed', placeholderAndFocus: 'passed', mobileMenu: 'passed', errors }));
-  } finally {
-    await browser.close();
+ const browser = await chromium.launch({ headless: true, channel: 'chrome' });
+ const checks = [], errors = [];
+ fs.mkdirSync(output, { recursive: true });
+ try {
+  for (const width of widths) {
+   const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+   page.on('pageerror', error => errors.push({ width, message: error.message }));
+   page.on('response', r => { if (r.status() >= 400) errors.push({ width, url: r.url(), status: r.status() }); });
+   assert.equal((await page.goto(base)).status(), 200);
+   await page.locator('[data-consent-reject]').click();
+   await page.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map(async i => { i.loading = 'eager'; await i.decode(); })); });
+   const state = await page.evaluate(() => {
+    const box = e => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; };
+    return {
+     width: innerWidth, documentWidth: document.documentElement.scrollWidth,
+     fontLoaded: document.fonts.check('600 18px Manrope'),
+     countries: [...document.querySelectorAll('.market-country')].map(e => e.innerText.replace('↗', '').trim()),
+     flags: [...document.querySelectorAll('.market-flag img')].map(e => ({ ...box(e), src: e.currentSrc, aspect: e.naturalWidth / e.naturalHeight, fit: getComputedStyle(e).objectFit })),
+     marketItems: [...document.querySelectorAll('.market-flags>li')].map(box),
+     hero: box(document.querySelector('.global-hero')),
+     markets: box(document.querySelector('#markets')),
+     mainWords: document.querySelector('main').innerText.trim().split(/\s+/).length,
+     contact: document.querySelector('.footer-contact-link').getAttribute('href'),
+     productOrder: [...document.querySelectorAll('.showcase-copy h3')].map(e => e.innerText),
+     removedFooterText: document.querySelector('footer').innerText.includes('Bangladesh services:')
+    };
+   });
+   assert.equal(state.documentWidth, width, `Horizontal overflow at ${width}`);
+   assert.ok(state.fontLoaded);
+   assert.deepEqual(state.countries, ['Bangladesh', 'Pakistan', 'Indonesia', 'Vietnam', 'Philippines']);
+   assert.ok(Math.abs(state.markets.y - (state.hero.y + state.hero.height)) < 2, 'Markets must follow the hero directly');
+   assert.ok(state.flags.every(f => f.src.endsWith('.svg') && f.fit === 'contain'));
+   assert.ok(state.flags.every(f => Math.abs(f.height - state.flags[0].height) < 1));
+   assert.ok(state.flags.every(f => Math.abs(f.width / f.height - f.aspect) < .02), 'Flag proportions changed');
+   const items = state.marketItems;
+   if (width > 720) assert.ok(items.every(i => Math.abs(i.y - items[0].y) < 1), 'Desktop flags must share one row');
+   else {
+    assert.ok(items.slice(0, 3).every(i => Math.abs(i.y - items[0].y) < 1));
+    assert.ok(items[3].y > items[0].y && Math.abs(items[3].y - items[4].y) < 1);
+    assert.ok(Math.abs((items[3].x + items[4].x + items[4].width) / 2 - width / 2) < 2, 'Second flag row is not centred');
+   }
+   assert.deepEqual(state.productOrder, ['AaloApp', 'AaloDot']);
+   assert.equal(state.removedFooterText, false);
+   assert.equal(state.contact, 'mailto:help@aalopro.com');
+   const play = new URL(await page.locator('.google-play-link').getAttribute('href'));
+   assert.equal(play.hostname, 'play.google.com'); assert.equal(play.searchParams.get('id'), 'com.aalopro.bd.aaloapp');
+   await page.getByRole('link', { name: 'Explore AaloDot', exact: true }).click();
+   assert.equal(new URL(page.url()).pathname, '/aalodot/');
+   await page.goBack();
+   if (width <= 960) await page.locator('.menu-toggle').click();
+   await page.locator('#navigation a[href="#markets"]').click();
+   assert.equal(new URL(page.url()).hash, '#markets');
+   if (width <= 960) {
+    await page.locator('.menu-toggle').click();
+    assert.equal(await page.locator('main').evaluate(e => e.inert), true);
+    await page.locator('#navigation a[href="#products"]').click();
+    assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'), 'false');
+    assert.equal(await page.locator('main').evaluate(e => e.inert), false);
+    assert.equal(new URL(page.url()).hash, '#products');
+   }
+   await page.locator('.market-country[href]').click();
+   assert.equal(new URL(page.url()).pathname, '/bangladesh/en/');
+   assert.equal(await page.locator('#pilot-locations').count(), 1);
+   checks.push(state); await page.close();
   }
-})().catch(error => { console.error(error); process.exit(1); });
+  assert.deepEqual(errors, []);
+  console.log(JSON.stringify({ widths, flagLayoutAndProportions: 'passed', navigationAndContactLinks: 'passed', productAvailabilityLinks: 'passed', overflow: 'none', errors }));
+ } finally {
+  fs.writeFileSync(path.join(output, 'homepage-checks.json'), JSON.stringify({ date: '2026-12-01', checks, errors }, null, 2) + '\n');
+  await browser.close();
+ }
+})().catch(error => { console.error(error); process.exitCode = 1; });
