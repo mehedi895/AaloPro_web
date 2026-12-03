@@ -81,7 +81,7 @@ if ('IntersectionObserver' in window) {
         entry.target.classList.add('is-visible');
         words.unobserve(entry.target);
       }), { rootMargin: '0px 0px -20% 0px' });
-      promise.querySelectorAll(':scope > span').forEach(line => {
+      promise?.querySelectorAll(':scope > span').forEach(line => {
         const fragment = document.createDocumentFragment();
         line.textContent.split(' ').forEach((word, index) => {
           if (index) fragment.append(' ');
@@ -93,7 +93,7 @@ if ('IntersectionObserver' in window) {
         });
         line.replaceChildren(fragment);
       });
-      promise.classList.add('promise-animating');
+      promise?.classList.add('promise-animating');
     }
   }
 }

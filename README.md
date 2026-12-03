@@ -278,3 +278,25 @@ The homepage now leads with “A personal AI tutor. For the next billion student
 Validation: the 87-file build and publishing dry run passed. Fifteen page/viewport checks covered the homepage and both translations at 320, 390, 768, 1024 and 1440 px, with no horizontal overflow, duplicate IDs or browser errors. Checked map labels, 100 local file references, structured data, all 64 district shapes and the two highlighted districts. Language switching and the map work without JavaScript. Live checks confirmed the seven updated pages/assets on both hosts and both legacy Foundation redirects. Evidence is in `reports/map-and-vision-2026-11-30/`.
 
 Published to `aalopro.com` (`red-snow-e6ee`) as version `666be06b-c840-4db0-85b3-5332e398f5f1`, and to `sweet-poetry-0acd.mehedi-f58.workers.dev` as version `9288219f-df9f-4a3f-87fc-0d8527aa733d`. The latter is now synchronized with the current website, including the earlier Bangladesh language pages and Google Play download updates.
+
+## Classic homepage middle sections — 1 December 2026
+
+Restored the founder-approved pre-Foundation middle layout from the 10 November backup: two product cards with prices and black Explore buttons, the illustrated impact section, four Why AaloPro benefits and testimonial cards. The current header, hero, focus-market strip and footer remain byte-for-byte unchanged in the HTML. Product detail pages, Bangladesh pages, legal pages, analytics and deployment configuration are retained. AaloApp's availability text stays current, and the participation note distinguishes reach from learning outcomes.
+
+`home-classic.css` scopes the earlier styles to `#classic-content`, keeping the current design system outside those sections. The homepage loads this stylesheet after the existing styles. The shared script now treats the animated promise heading as optional; the Contact navigation target sits immediately before the unchanged footer. Build output includes the new stylesheet.
+
+Validation: the 102-file build and Wrangler dry run passed, 240 local references resolved, structured data parsed, and no duplicate IDs were found. Homepage checks passed at 11 widths from 320 to 1440px, including product-card stacking, market-flag layout, product and Google Play destinations, mobile navigation and normal-motion initialization. Header/hero screenshots match the prior version at desktop and mobile sizes. The pre-edit source backup is `AaloPro-Before-Middle-Restore-2026-12-01.zip`; evidence is in `reports/home-middle-restore-2026-12-01/`.
+
+The classic-section restoration was published on `aalopro.com` as Worker version `0d1a15fd-5a6a-44f4-b088-077675a11068` on 1 December 2026.
+
+## Homepage FAQ and offline headline — 3 December 2026
+
+Restored the seven-question homepage FAQ from revision `60e14e9`, below the testimonials, with the existing styling and a new `#faq` anchor. Updated the hero headline to “An offline AI tutor. For the next billion students.” at the founder's request. Apart from the FAQ insertion and this headline, the homepage is identical to the approved classic restoration. All 101 other deployment files are unchanged by these two requests.
+
+Published on `aalopro.com` (`red-snow-e6ee`) as version `21d60146-09ac-43b2-8bc5-9a815b21d931`. The build and pinned Wrangler dry run passed; 13 live HTML/CSS/JS responses matched the build. FAQ checks passed at 320, 390, 768 and 1440px, including visibility without JavaScript. The revised headline passed the same four widths with no automated axe violations or browser errors. The separate `sweet-poetry-0acd` Worker was not updated.
+
+## Modern Web Guidance verification — 3 December 2026
+
+Reviewed the installed GoogleChrome Modern Web Guidance accessibility, performance, privacy, security, HTML, form-factor and image-priority guidance. Browser checks covered seven content pages at five widths (320–1440px), with axe-core at 390 and 1440px. Layout, assets, anchors and tested keyboard interactions passed; the accessibility check intentionally reports the existing yellow-on-white product headline contrast failures (1.53:1, below the 3:1 large-text requirement).
+
+Live Lighthouse mobile lab results: homepage performance 69 and 84 in two runs, AaloApp 94, AaloDot 97. Homepage accessibility scored 100; both product pages scored 96. All three scored 100 for Lighthouse SEO and best practices. These automated scores are not accessibility certification or real-user Core Web Vitals. The main loading opportunity is approximately 2.1 MiB of estimated image savings on the homepage. Further review is needed for video captions/transcripts, generic-element ARIA labels, Cloudflare browser telemetry outside the Google consent control, and stronger CSP/HSTS headers. Audit recommendations were recorded without changing the approved design or consent settings. Full local evidence and the readable report are in `reports/modern-web-audit-2026-12-03/` (excluded from Git and deployment).

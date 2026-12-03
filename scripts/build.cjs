@@ -5,7 +5,7 @@ const output = path.join(root, 'dist');
 const files = [
   'bangladesh/index.html', 'bangladesh/en/index.html', 'bangladesh/bangladesh.css', '_redirects', 'foundation/index.html', 'foundation/foundation.css', 'no-script.css', '_headers',
   'index.html', '404.html', 'aaloapp/index.html', 'aalodot/index.html', 'terms/index.html', 'privacy/index.html',
-  'styles.css', 'design-system.css', 'homepage.css', 'product-pages.css', 'legal-pages.css', 'script.js', 'analytics.js', 'analytics-consent.css', 'robots.txt', 'sitemap.xml',
+  'styles.css', 'design-system.css', 'homepage.css', 'home-classic.css', 'product-pages.css', 'legal-pages.css', 'script.js', 'analytics.js', 'analytics-consent.css', 'robots.txt', 'sitemap.xml',
   'assets/bulb.svg', 'assets/favicon.svg', 'assets/flags/singapore.svg',
   'assets/maps/bangladesh-pilot.svg', 'assets/maps/bangladesh-map-source.json', 'assets/maps/LICENSE.txt',
   'assets/icons/bootstrap-icons-LICENSE.txt', 'assets/icons/advantages.svg', 'assets/icons/phosphor-icons-LICENSE.txt',

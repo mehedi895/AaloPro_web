@@ -88,7 +88,7 @@ const routes = ['', 'aaloapp/', 'aalodot/'];
     await page.locator('.faq-list summary').first().click();
     assert.equal(await page.locator('.faq-list details').first().evaluate(e => e.open), true);
     await page.locator('.breadcrumbs a').click();
-    assert.ok((await page.locator('h1').textContent()).includes('A personal AI tutor.'));
+    assert.ok((await page.locator('h1').textContent()).includes('An offline AI tutor.'));
     await context.close();
     assert.deepEqual(errors, []);
     fs.writeFileSync(path.join(root, 'reports', 'product-pages-checks.json'), JSON.stringify({ date: '2026-10-16', results, noJavaScriptDiscovery: 'passed', errors }, null, 2) + '\n');
