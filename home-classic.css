@@ -249,3 +249,6 @@
 #classic-content .stat > .icon, #classic-content .stars { color: var(--yellow); }
 #classic-content .benefit-badge, #classic-content .feature-badge { border-color: var(--yellow); background: color-mix(in srgb,var(--yellow) 20%,white); box-shadow: rgb(255, 255, 255) 0px 1px 1px inset, rgba(16, 18, 18, 0.035) 0px 4px 12px; }
 #classic-content .product-availability, #classic-content .stats-context { color: var(--muted); }
+
+#classic-content .why .aalo-meaning { font: var(--body-3); text-wrap: balance; margin-block-start: 8px; }
+#classic-content .aalo-meaning strong { color: var(--ink); font-weight: 600; }

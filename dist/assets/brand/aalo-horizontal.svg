@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="776" height="240" viewBox="38 34 776 240" role="img" aria-labelledby="title">
+  <title id="title">Aalo</title>
+  <g transform="translate(42 37) scale(.36)"><g id="bulb" fill="#000000">
+    <path d="M238 34 A32 32 0 1 1 302 34 L296 126 A26 26 0 0 1 244 126Z"/>
+    <path d="M88 130 A31 31 0 1 1 135 90 L175 148 A26 26 0 0 1 135 181Z"/>
+    <path d="M88 130 A31 31 0 1 1 135 90 L175 148 A26 26 0 0 1 135 181Z" transform="translate(540 0) scale(-1 1)"/>
+    <path d="M21 265 A31 31 0 1 1 45 208 L94 232 A26 26 0 0 1 74 280Z"/>
+    <path d="M21 265 A31 31 0 1 1 45 208 L94 232 A26 26 0 0 1 74 280Z" transform="translate(540 0) scale(-1 1)"/>
+    <path d="M193 443 A130 130 0 1 1 346.7 443.2 L197 548 H343" fill="none" stroke="#000000" stroke-width="53" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="193" y="595" width="154" height="55" rx="27.5"/>
+  </g></g>
+  <g transform="translate(278 47)"><g id="wordmark" fill="#000000" fill-rule="evenodd" transform="translate(0 -73)">
+    <path d="M116 149 V137 H146 V273 H116 V261 C104 271 89 277 71 277 C31 277 0 245 0 205 C0 165 31 133 71 133 C89 133 104 139 116 149 Z M116 205 A42 42 0 1 0 32 205 A42 42 0 1 0 116 205Z"/>
+    <path transform="translate(162 0)" d="M116 149 V137 H146 V273 H116 V261 C104 271 89 277 71 277 C31 277 0 245 0 205 C0 165 31 133 71 133 C89 133 104 139 116 149 Z M116 205 A42 42 0 1 0 32 205 A42 42 0 1 0 116 205Z"/>
+    <path d="M328 73 H346 Q359 73 359 86 V231 Q359 247 374 247 H378 V274 Q374 275 369 275 C342 275 328 259 328 232Z"/>
+    <path d="M388 205 A72 72 0 1 0 532 205 A72 72 0 1 0 388 205Z M418 205 A42 42 0 1 0 502 205 A42 42 0 1 0 418 205Z"/>
+  </g></g>
+</svg>

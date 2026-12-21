@@ -41,6 +41,12 @@ fs.mkdirSync(output, { recursive: true });
     assert.deepEqual(state.duplicateIds, []);
     assert.deepEqual(state.brokenFragments, []);
     assert.equal(state.h1Count, 1);
+    assert.match(await page.title(), /\bAALO\b/);
+    assert.equal(await page.locator('header .brand-tagline').count(), 0);
+    const footerText = page.locator('.footer-identity .brand-tagline, .foundation-definition');
+    assert.equal(await footerText.textContent(), 'Affordable Alternative Learning Opportunities.');
+    assert.equal(await footerText.evaluate(n => getComputedStyle(n).color), 'rgb(255, 255, 255)');
+    if (!route) assert.equal(await page.locator('#products-title').textContent(), 'Meet the AALO learning family');
     assert.equal(state.canonical, 'https://aalopro.com/' + route);
     if (route !== 'bangladesh/') {
      assert.deepEqual(await page.locator('#navigation a').allTextContents(), ['Home', 'Products', 'Our Markets', 'Impact', 'About Us', 'Contact']);
@@ -103,8 +109,18 @@ fs.mkdirSync(output, { recursive: true });
    const page = await context.newPage(); await page.goto(new URL(route, base).href);
    const nav = page.locator(route ? '.foundation-nav' : '#navigation');
    assert.ok(await nav.isVisible());
-   if (!route) { await page.getByRole('link', { name: 'Our Markets', exact: true }).first().click(); assert.equal(new URL(page.url()).hash, '#markets'); await page.locator('.market-country[href]').click(); assert.ok(page.url().includes('/bangladesh/en/')); }
-   else { await page.getByRole('link', { name: 'মূল AaloPro ওয়েবসাইট' }).click(); assert.ok(!page.url().includes('/bangladesh/')); }
+   if (!route) {
+    await page.getByRole('link', { name: 'Our Markets', exact: true }).first().click();
+    assert.equal(new URL(page.url()).hash, '#markets');
+    for (const [country, target] of [['Bangladesh', '/bangladesh/en/'], ['Singapore', '/lets-ask-buddy/']]) {
+     await page.locator('.market-country[href]').filter({ hasText: country }).click();
+     assert.equal(new URL(page.url()).pathname, target);
+     await page.goBack();
+    }
+   } else {
+    await page.getByRole('link', { name: 'মূল AALO ওয়েবসাইট' }).click();
+    assert.equal(new URL(page.url()).pathname, '/');
+   }
    result.noJavaScript.push({ route, navigation: 'passed' });
    await context.close();
   }

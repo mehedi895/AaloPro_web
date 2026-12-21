@@ -1,0 +1,39 @@
+{
+  "source": "https://play.google.com/store/apps/details?id=com.aalopro.sg.aaloapp&hl=en&gl=SG",
+  "retrieved": "2026-12-15",
+  "processing": "Official icon and screenshots, full canvas preserved; resized without enlargement and encoded as WebP.",
+  "assets": [
+    {
+      "file": "assets/products/buddy/icon.webp",
+      "storeAsset": "icon",
+      "width": 256,
+      "height": 256,
+      "bytes": 9002,
+      "sha256": "2387345377bc296f11850bfe4dd952a81193234581d1ebb12932321ec30c62a2"
+    },
+    {
+      "file": "assets/products/buddy/welcome.webp",
+      "storeAsset": "screen-1",
+      "width": 567,
+      "height": 1200,
+      "bytes": 81474,
+      "sha256": "df4a272ad0301cc0821c2fc2e0240f7095ebff688173a1be6ab65e03d173ef99"
+    },
+    {
+      "file": "assets/products/buddy/word.webp",
+      "storeAsset": "screen-3",
+      "width": 568,
+      "height": 1198,
+      "bytes": 76386,
+      "sha256": "260d719009fb287dacf8bb5d0cb05e2228271b01df63995ffb2e80dd769cdf1f"
+    },
+    {
+      "file": "assets/products/buddy/practice.webp",
+      "storeAsset": "screen-4",
+      "width": 569,
+      "height": 1200,
+      "bytes": 93094,
+      "sha256": "459bdcb4e7f820045cf3335f5be18a4e6a6e2d5fc0d42ed5e61d77faca4cf6e2"
+    }
+  ]
+}

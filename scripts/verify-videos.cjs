@@ -55,7 +55,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8080/';
         await page.locator('video').evaluate(video => { video.currentTime = 8; });
         await page.waitForFunction(() => !document.querySelector('video').seeking && document.querySelector('video').currentTime >= 8);
         const link = page.locator('.detail-video-caption a');
-        assert.equal(await link.getAttribute('href'), `../assets/videos/${product}-preview.mp4`);
+        assert.equal(await link.getAttribute('href'), await page.locator('video source').getAttribute('src'));
         results.push({ product, viewport: width, initial, playback, seekToEightSeconds: true, downloadLink: true });
         await page.close();
       }
@@ -67,9 +67,9 @@ const base = process.argv[2] || 'http://127.0.0.1:8080/';
     }
     assert.deepEqual(errors, []);
     fs.writeFileSync(path.join(root, 'reports', 'product-video-checks.json'), JSON.stringify({
-      date: '2026-10-16', published: false, checks: results, errors,
+      date: new Date().toISOString().slice(0, 10), published: false, checks: results, errors,
       worksWithoutJavaScript: true,
-      audio: 'Original audio streams retained. Automated playback muted for QA; dialogue was not transcribed or reviewed.',
+      audio: 'Original audio streams retained. Automated playback muted for QA; the playback check covers video controls and layout.',
       captions: 'No verified transcript supplied; no generated captions added.'
     }, null, 2) + '\n');
     console.log(`Passed video playback, pause, seek, poster, lazy loading and layout checks for ${results.length} page/viewport combinations.`);

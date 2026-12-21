@@ -1,4 +1,4 @@
-/* AaloPro's landing-page design system. Brand yellow and the approved full-bleed
+/* Aalo's landing-page design system. Brand yellow and the approved full-bleed
    hero remain deliberate exceptions to the skill's neutral hero treatment. */
 @font-face{font-family:Manrope;src:url('assets/fonts/manrope-variable.ttf') format('truetype');font-weight:200 800;font-style:normal;font-display:swap}
 :root{
@@ -49,10 +49,14 @@ p,blockquote{ text-wrap:pretty }
 .feature-badge::before,.benefit-badge::before{display:none}
 .site-footer{background:#181818;padding-block:48px}
 .footer-content{align-items:flex-start;gap:32px}.footer-details{font:var(--caption-5);line-height:1.75}
-.footer-identity{display:flex;flex-direction:column;gap:16px;flex:none;max-inline-size:100%}
-.footer-identity .footer-origin{margin:0}
-.footer-origin{display:flex;align-items:center;gap:8px;margin-block-start:24px;font:var(--caption-3);color:#e2e2dd}
-.footer-origin img{inline-size:24px;block-size:16px;object-fit:contain;flex:none}
+/* The transparent wordmark keeps the proportions of the supplied SVG. */
+.header-brand,.footer-brand{display:block;inline-size:160px;max-inline-size:100%}
+.header-logo,.footer-logo{display:block;inline-size:100%;block-size:auto}
+.footer-identity{display:flex;flex:none;flex-direction:column;align-items:flex-start;gap:12px;inline-size:176px;max-inline-size:100%;color:#fff}
+.brand-tagline{margin:0;font:var(--button-sm);letter-spacing:-.015em;text-align:start;text-wrap:balance}
+.footer-logo{filter:invert(1)}
+@media(max-width:960px){.header-brand{inline-size:136px}}
+@media(forced-colors:active){.footer-identity{color:CanvasText}.header-logo,.footer-logo{forced-color-adjust:none;background:#fff;filter:none}}
 .footer-links{gap:8px 16px;font-weight:600}.footer-contact{padding-left:32px;gap:8px}
 .footer-contact-link{font:var(--title-2);font-weight:600}.footer-email{font:var(--body-6)}
 .footer-socials{gap:8px}.footer-socials a{border-radius:8px;background:none;transition:background-color 300ms var(--ease-out),color 300ms var(--ease-out)}
@@ -80,6 +84,7 @@ p,blockquote{ text-wrap:pretty }
 .home-page .products{padding-block:80px 96px}
 .home-page .section-heading{margin-bottom:24px}
 .home-page .section-heading h2{font:var(--heading-3);letter-spacing:-.035em}
+.home-page #products-title{text-wrap:balance}
 .home-page .section-heading .product-intro{font-size:clamp(10px,2.7vw,16px);font-weight:500;margin-top:16px}
 .home-page .product-overview{font:var(--body-3);max-width:760px;margin-bottom:40px}
 .home-page .product-grid{gap:24px}
@@ -319,12 +324,9 @@ p,blockquote{ text-wrap:pretty }
 .footer-bangladesh{font:var(--body-6);margin-block-end:16px}
 
 /* The main website shares six global destinations; market detail pages stay linked below. */
-.global-header .header-brand{width:240px}
 .global-header .navigation{gap:32px}
 .global-header .nav-links{gap:24px;margin-inline-start:auto}
 .global-header .nav-actions{flex:none}
 @media(min-width:961px){.global-header .nav-actions{display:none}}
-@media(min-width:961px) and (max-width:1100px){.global-header .header-brand{width:200px}.global-header .navigation{gap:24px}.global-header .nav-links{gap:16px;font-size:1rem}}
-@media(max-width:960px){.global-header .nav-links{margin-inline-start:0}.global-header .header-brand{width:220px}.global-header .navigation{gap:16px}}
-@media(max-width:720px){.global-header .header-brand{width:194px}}
-@media(max-width:374px){.global-header .header-brand{width:172px}}
+@media(min-width:961px) and (max-width:1100px){.global-header .navigation{gap:24px}.global-header .nav-links{gap:16px;font-size:1rem}}
+@media(max-width:960px){.global-header .nav-links{margin-inline-start:0}.global-header .navigation{gap:16px}}

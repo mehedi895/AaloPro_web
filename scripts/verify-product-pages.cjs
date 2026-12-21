@@ -4,7 +4,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const base = process.argv[2] || 'http://127.0.0.1:8080/';
-const routes = ['', 'aaloapp/', 'aalodot/'];
+const routes = ['', 'aaloapp/', 'aalodot/', 'lets-ask-buddy/'];
 
 (async () => {
   const browser = await chromium.launch({ headless: true, channel: 'chrome' });
@@ -48,6 +48,22 @@ const routes = ['', 'aaloapp/', 'aalodot/'];
         assert.ok(result.cards.every(c => c.artworkClearance > 0 && c.featureClearance > 0 && c.purchaseFits), JSON.stringify(result.cards));
         if (route) {
           assert.ok(result.schemaTypes.includes('BreadcrumbList'));
+          if (route === 'aaloapp/') {
+            assert.deepEqual(await page.locator('.app-choice h3').allTextContents(), ['Ask Ms. Aalo', 'Let’s Ask Buddy']);
+            assert.equal(await page.locator('.detail-hero a[href*="play.google.com"]').count(), 0);
+            assert.equal(await page.locator('a[href*="play.google.com"]').count(), 2);
+            const downloads = await page.locator('.app-choice-actions a').evaluateAll(links => links.map(a => new URL(a.href).searchParams.get('id')));
+            assert.deepEqual(downloads, ['com.aalopro.bd.aaloapp', 'com.aalopro.sg.aaloapp']);
+            assert.equal(/secondary/i.test(await page.locator('main').textContent()), false);
+            assert.equal(await page.locator('.detail-hero a[href="#editions"]').count(), 1);
+          }
+          if (route === 'lets-ask-buddy/') {
+            const install = new URL(await page.locator('.buddy-primary-action').getAttribute('href'));
+            assert.equal(install.hostname, 'play.google.com');
+            assert.equal(install.searchParams.get('id'), 'com.aalopro.sg.aaloapp');
+            assert.match(await page.locator('.buddy-pilot').innerText(), /≈200/);
+            assert.match(await page.locator('.buddy-impact-note').innerText(), /have not yet been measured/);
+          }
           const questions = page.locator('.faq-list details');
           for (let i = 0; i < await questions.count(); i++) {
             await questions.nth(i).locator('summary').click();
@@ -81,7 +97,8 @@ const routes = ['', 'aaloapp/', 'aalodot/'];
     await page.goto(base);
     await page.getByRole('link', { name: 'Explore AaloApp', exact: false }).first().click();
     assert.ok(page.url().includes('/aaloapp/'));
-    assert.ok((await page.locator('main').textContent()).includes('AaloApp SG Primary'));
+    assert.ok((await page.locator('main').textContent()).includes('Ask Ms. Aalo'));
+    assert.ok((await page.locator('main').textContent()).includes('Let’s Ask Buddy'));
     await page.getByRole('link', { name: 'Explore AaloDot', exact: false }).click();
     assert.ok(page.url().includes('/aalodot/'));
     assert.ok((await page.locator('main').textContent()).includes('planning stage'));
@@ -91,7 +108,7 @@ const routes = ['', 'aaloapp/', 'aalodot/'];
     assert.ok((await page.locator('h1').textContent()).includes('An offline AI tutor.'));
     await context.close();
     assert.deepEqual(errors, []);
-    fs.writeFileSync(path.join(root, 'reports', 'product-pages-checks.json'), JSON.stringify({ date: '2026-10-16', results, noJavaScriptDiscovery: 'passed', errors }, null, 2) + '\n');
+    fs.writeFileSync(path.join(root, 'reports', 'product-pages-checks.json'), JSON.stringify({ date: new Date().toISOString().slice(0, 10), results, noJavaScriptDiscovery: 'passed', errors }, null, 2) + '\n');
     console.log(JSON.stringify({ routes, widths: [1440, 1024, 768, 390, 320], layout: 'passed', imagesAndMetadata: 'passed', interactions: 'passed', noJavaScriptDiscovery: 'passed' }));
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exit(1); });

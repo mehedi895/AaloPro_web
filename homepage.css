@@ -25,7 +25,7 @@
 .market-group-labels{display:grid;grid-template-columns:1fr 4fr;text-align:center;gap:16px;font:var(--caption-3);margin-block-end:16px;color:var(--muted)}
 .market-group-labels span:last-child{display:flex;align-items:center;gap:16px;justify-content:center}
 .market-group-labels span:last-child::before,.market-group-labels span:last-child::after{content:'';block-size:1px;flex:1;background:#deded8}
-.market-flags{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.market-flags{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
 .market-country{display:flex;flex-direction:column;align-items:center;justify-content:start;gap:16px;font:var(--title-2);font-weight:600;text-align:center;padding:8px;border-radius:8px}
 a.market-country{transition:background-color 300ms var(--ease-out),transform 300ms var(--ease-out)}
 a.market-country:hover{background:var(--surface-warm)}a.market-country:active{transform:scale(.98)}
@@ -89,6 +89,7 @@ a.market-country:hover{background:var(--surface-warm)}a.market-country:active{tr
  .advantage-list{gap:24px}
 }
 @media(max-width:960px){
+ .market-flags{grid-template-columns:repeat(3,minmax(0,1fr))}
  .global-home .container{inline-size:calc(100% - 48px)}
  .global-home #hero-title{font:var(--heading-3)}
  .global-hero-grid{min-block-size:clamp(620px,calc(100svh - 84px),900px)}
@@ -117,8 +118,7 @@ a.market-country:hover{background:var(--surface-warm)}a.market-country:active{tr
  .markets-intro h2{font:var(--heading-5)}.markets-intro p{margin-block-start:4px}
  .market-group-labels{grid-template-columns:1fr 2fr;gap:12px;font:var(--caption-5);margin-block-end:12px}
  .market-group-labels span:last-child{gap:8px}
- .market-flags{grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 8px}
- .market-flags>li{grid-column:span 2}.market-flags>li:nth-child(4){grid-column:2 / span 2}.market-flags>li:nth-child(5){grid-column:4 / span 2}
+ .market-flags{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 8px}
  .market-country{padding:4px;gap:12px;font:var(--body-6);font-weight:600}.market-flag{block-size:48px}.market-flag img{block-size:40px}
  .market-arrow{font-size:.75rem}
  .home-advantages{padding-block:48px}.advantage-list{gap:32px 24px}.advantage-list h2{font:var(--body-1)}.advantage-list p{font:var(--body-6)}.advantage-icon{inline-size:48px;block-size:48px;margin-block-end:16px}

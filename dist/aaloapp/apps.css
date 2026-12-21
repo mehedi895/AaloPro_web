@@ -1,0 +1,30 @@
+/* The two available apps share one clear listing and separate download links. */
+.detail-app .detail-hero h1 > span:not(.sr-only) { color: var(--ink); }
+.detail-app .app-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-block-start: 32px; }
+.detail-app .app-choice { container: app-choice / inline-size; display: flex; flex-direction: column; min-inline-size: 0; padding: 32px; border: 1px solid #e4e0d2; border-radius: 16px; background: #fff9e5; }
+.detail-app .app-choice-country { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font: var(--body-6); }
+.detail-app .app-choice-country > span:first-child { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.detail-app .app-choice-country img { inline-size: 36px; block-size: 24px; object-fit: cover; }
+.detail-app .app-choice-status { padding: 4px 8px; border-radius: 4px; font: var(--caption-3); color: #245b41; background: #edf5e9; }
+.detail-app .app-choice h3 { font: var(--heading-4); letter-spacing: -.035em; margin-block-start: 16px; text-wrap: balance; }
+.detail-app .app-choice-audience { font: var(--body-6); color: #626262; margin-block-start: 8px; }
+.detail-app .app-choice-description { font: var(--body-3); color: #535a64; margin-block-start: 16px; max-inline-size: 52ch; text-wrap: pretty; }
+.detail-app .app-choice-actions { margin-block-start: auto; padding-block-start: 24px; }
+.detail-app .app-choice-actions .button { display: flex; justify-content: center; inline-size: 100%; min-block-size: 48px; padding: 8px 16px; border-radius: 8px; font: var(--button-md); white-space: normal; text-align: center; background: #181818; color: #fff; box-shadow: none; }
+.detail-app .app-choice-actions .button:hover { background: #313131; }
+.detail-app .app-price-link { font: var(--heading-5); margin-block: 24px 16px; }
+.detail-app .app-price-link a { text-decoration: underline; text-underline-offset: 4px; }
+.detail-app .detail-pricing .detail-section-heading a { text-decoration: underline; text-underline-offset: 4px; }
+@container app-choice (max-width: 350px) {
+  .detail-app .app-choice h3 { font: var(--heading-5); }
+  .detail-app .app-choice-actions .button { font: var(--button-sm); }
+}
+@media (max-width: 760px) {
+  .detail-app .app-choices { grid-template-columns: 1fr; }
+  .detail-app .app-choice { padding: 24px; }
+  .detail-app .detail-price-grid { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (forced-colors: active) {
+  .detail-app .app-choice, .detail-app .app-choice-status { background: Canvas; color: CanvasText; border-color: CanvasText; }
+  .detail-app .app-choice-actions .button { background: ButtonFace; color: ButtonText; border-color: ButtonText; }
+}

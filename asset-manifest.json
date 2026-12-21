@@ -23,13 +23,23 @@
     },
     {
       "file": "assets/bulb.svg",
-      "bytes": 5523,
-      "sha256": "736831a36b2d6f827cdc6433f1a75534e9f60a07e56704acb853edd44b82684b"
+      "bytes": 888,
+      "sha256": "fff9a2bc35f4668d7e8835d9898ea54289b84e401a2ca7bd70656eeba6447d61",
+      "width": 548,
+      "height": 660,
+      "hasAlpha": true,
+      "source": "Founder-supplied aalo_horizontal.svg",
+      "processing": "Isolated bulb paths on a transparent canvas."
     },
     {
       "file": "assets/favicon.svg",
-      "bytes": 5387,
-      "sha256": "70b8e3f126d7d24cf08f18b3e8b9d49326c67561556326d2957f43b6982d8de8"
+      "bytes": 946,
+      "sha256": "a91cd9fdf3239fb07aa15d17c7b210ca98f24fa88369f7cb81d5e6e380365762",
+      "width": 680,
+      "height": 680,
+      "hasAlpha": true,
+      "source": "Founder-supplied aalo_horizontal.svg",
+      "processing": "Transparent bulb with a light and dark theme treatment."
     },
     {
       "file": "assets/flags/bangladesh.png",
@@ -191,147 +201,147 @@
       "bytes": 5148,
       "sha256": "68ddd97028c57844984648f4ea46b36084b00bfa7768a04ec165d2e8bb59299b",
       "source": "assets/brand/aalopro-header-transparent.png",
-      "processing": "Full-canvas resize to 320\u00d7107; WebP quality 90; original retained"
+      "processing": "Full-canvas resize to 320×107; WebP quality 90; original retained"
     },
     {
       "file": "assets/responsive/aalopro-header-640.webp",
       "bytes": 11504,
       "sha256": "e737af7aac4833fbb1ecabf493257fada887080baead709a8786b30a79ba3327",
       "source": "assets/brand/aalopro-header-transparent.png",
-      "processing": "Full-canvas resize to 640\u00d7213; WebP quality 90; original retained"
+      "processing": "Full-canvas resize to 640×213; WebP quality 90; original retained"
     },
     {
       "file": "assets/responsive/aalopro-header-960.webp",
       "bytes": 18072,
       "sha256": "2b0ca466c1489398c5324de78457eaed3a7607cb3655f744f621cb2d077d0fe2",
       "source": "assets/brand/aalopro-header-transparent.png",
-      "processing": "Full-canvas resize to 960\u00d7320; WebP quality 90; original retained"
+      "processing": "Full-canvas resize to 960×320; WebP quality 90; original retained"
     },
     {
       "file": "assets/responsive/aalopro-footer-320.webp",
       "bytes": 5878,
       "sha256": "2aeb202a79fef49fab95997458b47bba5c0514a4e5e65d2fc53890d166db7a26",
       "source": "assets/brand/aalopro-footer-yellow.png",
-      "processing": "Full-canvas resize to 320\u00d7180; WebP quality 90; original retained"
+      "processing": "Full-canvas resize to 320×180; WebP quality 90; original retained"
     },
     {
       "file": "assets/responsive/aalopro-footer-640.webp",
       "bytes": 12150,
       "sha256": "2428de2ff41d92c3f9a3a985eeaafebbc330629513f5ae04a76d7b45e506d5df",
       "source": "assets/brand/aalopro-footer-yellow.png",
-      "processing": "Full-canvas resize to 640\u00d7360; WebP quality 90; original retained"
+      "processing": "Full-canvas resize to 640×360; WebP quality 90; original retained"
     },
     {
       "file": "assets/responsive/aalopro-footer-960.webp",
       "bytes": 19244,
       "sha256": "230e10d18708f245d3b734721dd54e56872feef8b3f076f41c4eeaf6705ec900",
       "source": "assets/brand/aalopro-footer-yellow.png",
-      "processing": "Full-canvas resize to 960\u00d7540; WebP quality 90; original retained"
+      "processing": "Full-canvas resize to 960×540; WebP quality 90; original retained"
     },
     {
       "file": "assets/responsive/aaloapp-logo-320.webp",
       "bytes": 11980,
       "sha256": "4c218a7e56087a5316fba0ce185ef73ce640c1e1132180cd0b21deb534385eea",
       "source": "assets/brand/aaloapp-logo-transparent.png",
-      "processing": "Full-canvas resize to 320\u00d7180; WebP quality 90; original retained"
+      "processing": "Full-canvas resize to 320×180; WebP quality 90; original retained"
     },
     {
       "file": "assets/responsive/aaloapp-logo-640.webp",
       "bytes": 27980,
       "sha256": "9bbe612bef388d0f724ec0a0e0af0dbc2663426a0d62be5ee64aa4273b1cb4c2",
       "source": "assets/brand/aaloapp-logo-transparent.png",
-      "processing": "Full-canvas resize to 640\u00d7360; WebP quality 90; original retained"
+      "processing": "Full-canvas resize to 640×360; WebP quality 90; original retained"
     },
     {
       "file": "assets/responsive/aalodot-logo-320.webp",
       "bytes": 13204,
       "sha256": "6c8a39e11a2b98853fbef71cdf306cc2c3e8d78d574fe30690ad0fef248dcb13",
       "source": "assets/brand/aalodot-logo-transparent.png",
-      "processing": "Full-canvas resize to 320\u00d7137; WebP quality 90; original retained"
+      "processing": "Full-canvas resize to 320×137; WebP quality 90; original retained"
     },
     {
       "file": "assets/responsive/aalodot-logo-640.webp",
       "bytes": 30332,
       "sha256": "4e5f8095a929f00a4dff9d45555d2a14733f21ddeeb2f530df086faac4a6cebc",
       "source": "assets/brand/aalodot-logo-transparent.png",
-      "processing": "Full-canvas resize to 640\u00d7274; WebP quality 90; original retained"
+      "processing": "Full-canvas resize to 640×274; WebP quality 90; original retained"
     },
     {
       "file": "assets/responsive/aaloapp-phone-240.webp",
       "bytes": 19686,
       "sha256": "17f7ca49baf4fbeea71cf19a657c4f7a4cc221bb046671e1dd572f3b450132d5",
       "source": "assets/generated/aaloapp-phone-transparent.png",
-      "processing": "Full-canvas resize to 240\u00d7300; WebP quality 90; original retained"
+      "processing": "Full-canvas resize to 240×300; WebP quality 90; original retained"
     },
     {
       "file": "assets/responsive/aaloapp-phone-480.webp",
       "bytes": 51644,
       "sha256": "fdfa2051593e1a48f1353bda8f4dd16f451036c165e65ce37e333e7065465e10",
       "source": "assets/generated/aaloapp-phone-transparent.png",
-      "processing": "Full-canvas resize to 480\u00d7600; WebP quality 90; original retained"
+      "processing": "Full-canvas resize to 480×600; WebP quality 90; original retained"
     },
     {
       "file": "assets/responsive/aaloapp-phone-720.webp",
       "bytes": 89824,
       "sha256": "b4d5694b7ea17ea18e1799f3018c8d3ea8aed500fb8c9b3de968a00813ed578f",
       "source": "assets/generated/aaloapp-phone-transparent.png",
-      "processing": "Full-canvas resize to 720\u00d7900; WebP quality 90; original retained"
+      "processing": "Full-canvas resize to 720×900; WebP quality 90; original retained"
     },
     {
       "file": "assets/responsive/aalodot-320.webp",
       "bytes": 21816,
       "sha256": "008ab6bf680a0530732830aed6712099e613b06e3fdd875fa4389006003d7c9d",
       "source": "assets/generated/aalodot.webp",
-      "processing": "Full-canvas resize to 320\u00d7320; WebP quality 90; original retained"
+      "processing": "Full-canvas resize to 320×320; WebP quality 90; original retained"
     },
     {
       "file": "assets/responsive/aalodot-640.webp",
       "bytes": 57768,
       "sha256": "a07577592761e87a1995f0bc9200b4d2817394760dbf5c3639ac508583fab55d",
       "source": "assets/generated/aalodot.webp",
-      "processing": "Full-canvas resize to 640\u00d7640; WebP quality 90; original retained"
+      "processing": "Full-canvas resize to 640×640; WebP quality 90; original retained"
     },
     {
       "file": "assets/responsive/aaloapp-overview-480.webp",
       "bytes": 59788,
       "sha256": "f6e9b4f675a7bd0a4c44bcb4700b8fc1f445ce5ae6d976f7a2f4a304c81a8e72",
       "source": "assets/products/aaloapp-overview.png",
-      "processing": "Full-canvas resize to 480\u00d7480; WebP quality 90; original retained"
+      "processing": "Full-canvas resize to 480×480; WebP quality 90; original retained"
     },
     {
       "file": "assets/responsive/aaloapp-overview-800.webp",
       "bytes": 120824,
       "sha256": "75195dd279af24454aa5ba9ad9b8b91e4e5429cad12260d0058577c64cb44aab",
       "source": "assets/products/aaloapp-overview.png",
-      "processing": "Full-canvas resize to 800\u00d7800; WebP quality 90; original retained"
+      "processing": "Full-canvas resize to 800×800; WebP quality 90; original retained"
     },
     {
       "file": "assets/responsive/aaloapp-overview-1254.webp",
       "bytes": 215952,
       "sha256": "dd8aa92b5cff257fed33dee2cf506629cb53db93ef140b379c7c0dd15e18278c",
       "source": "assets/products/aaloapp-overview.png",
-      "processing": "Full-canvas resize to 1254\u00d71254; WebP quality 90; original retained"
+      "processing": "Full-canvas resize to 1254×1254; WebP quality 90; original retained"
     },
     {
       "file": "assets/responsive/aalodot-overview-480.webp",
       "bytes": 39788,
       "sha256": "7b05801920101d511044b1b9ea1b324d141bce36760958e0335866e04659c119",
       "source": "assets/products/aalodot-overview.png",
-      "processing": "Full-canvas resize to 480\u00d7480; WebP quality 90; original retained"
+      "processing": "Full-canvas resize to 480×480; WebP quality 90; original retained"
     },
     {
       "file": "assets/responsive/aalodot-overview-800.webp",
       "bytes": 80210,
       "sha256": "da994a33177b98d8d9d231fc1e3fa581555b000ea52496f9e0525e573c1fad27",
       "source": "assets/products/aalodot-overview.png",
-      "processing": "Full-canvas resize to 800\u00d7800; WebP quality 90; original retained"
+      "processing": "Full-canvas resize to 800×800; WebP quality 90; original retained"
     },
     {
       "file": "assets/responsive/aalodot-overview-1254.webp",
       "bytes": 137928,
       "sha256": "f8bdfb2d3b235da1f6bd72e1f05a88b2a53b541d92692c2b86aa4484553ac175",
       "source": "assets/products/aalodot-overview.png",
-      "processing": "Full-canvas resize to 1254\u00d71254; WebP quality 90; original retained"
+      "processing": "Full-canvas resize to 1254×1254; WebP quality 90; original retained"
     },
     {
       "file": "assets/foundation/reference-optimized.webp",
@@ -421,7 +431,7 @@
       "bytes": 1945350,
       "sha256": "777eb77797c6df846571fcddaa09b442874761843ec3c858512726587e346d98",
       "source": "User-supplied AaloApp.png",
-      "processing": "Enhanced with the built-in image editing tool for sharper product detail and text. Source composition retained; 1254 \u00d7 1254. Prompt and source information: assets/products/enhancement-20261201.json."
+      "processing": "Enhanced with the built-in image editing tool for sharper product detail and text. Source composition retained; 1254 × 1254. Prompt and source information: assets/products/enhancement-20261201.json."
     },
     {
       "file": "assets/responsive/aaloapp-enhanced-20261201-480.webp",
@@ -449,7 +459,7 @@
       "bytes": 1909652,
       "sha256": "69f79c074a0351b7c35dd7cad21ccc8434189c40d3bb0a0fbdb84e3216a34575",
       "source": "User-supplied AaloDot.jpeg",
-      "processing": "Enhanced with the built-in image editing tool for sharper product detail and text. Source composition retained; 1254 \u00d7 1254. Prompt and source information: assets/products/enhancement-20261201.json."
+      "processing": "Enhanced with the built-in image editing tool for sharper product detail and text. Source composition retained; 1254 × 1254. Prompt and source information: assets/products/enhancement-20261201.json."
     },
     {
       "file": "assets/responsive/aalodot-enhanced-20261201-480.webp",
@@ -471,6 +481,189 @@
       "sha256": "0fce8a37bdf75b5b4bc44b78552578c7bb88d7e074eb0adec909def5c9f80a41",
       "source": "assets/products/aalodot-enhanced-20261201.png",
       "processing": "Full-canvas responsive resize, WebP quality 96, smart chroma subsampling. No cropping or additional sharpening."
+    },
+    {
+      "file": "assets/products/buddy/icon.webp",
+      "storeAsset": "icon",
+      "width": 256,
+      "height": 256,
+      "bytes": 9002,
+      "sha256": "2387345377bc296f11850bfe4dd952a81193234581d1ebb12932321ec30c62a2",
+      "source": "https://play.google.com/store/apps/details?id=com.aalopro.sg.aaloapp&hl=en&gl=SG",
+      "retrieved": "2026-12-15",
+      "processing": "Official icon and screenshots, full canvas preserved; resized without enlargement and encoded as WebP."
+    },
+    {
+      "file": "assets/products/buddy/welcome.webp",
+      "storeAsset": "screen-1",
+      "width": 567,
+      "height": 1200,
+      "bytes": 81474,
+      "sha256": "df4a272ad0301cc0821c2fc2e0240f7095ebff688173a1be6ab65e03d173ef99",
+      "source": "https://play.google.com/store/apps/details?id=com.aalopro.sg.aaloapp&hl=en&gl=SG",
+      "retrieved": "2026-12-15",
+      "processing": "Official icon and screenshots, full canvas preserved; resized without enlargement and encoded as WebP."
+    },
+    {
+      "file": "assets/products/buddy/word.webp",
+      "storeAsset": "screen-3",
+      "width": 568,
+      "height": 1198,
+      "bytes": 76386,
+      "sha256": "260d719009fb287dacf8bb5d0cb05e2228271b01df63995ffb2e80dd769cdf1f",
+      "source": "https://play.google.com/store/apps/details?id=com.aalopro.sg.aaloapp&hl=en&gl=SG",
+      "retrieved": "2026-12-15",
+      "processing": "Official icon and screenshots, full canvas preserved; resized without enlargement and encoded as WebP."
+    },
+    {
+      "file": "assets/products/buddy/practice.webp",
+      "storeAsset": "screen-4",
+      "width": 569,
+      "height": 1200,
+      "bytes": 93094,
+      "sha256": "459bdcb4e7f820045cf3335f5be18a4e6a6e2d5fc0d42ed5e61d77faca4cf6e2",
+      "source": "https://play.google.com/store/apps/details?id=com.aalopro.sg.aaloapp&hl=en&gl=SG",
+      "retrieved": "2026-12-15",
+      "processing": "Official icon and screenshots, full canvas preserved; resized without enlargement and encoded as WebP."
+    },
+    {
+      "file": "assets/products/buddy/homepage-artwork.webp",
+      "width": 862,
+      "height": 1824,
+      "bytes": 127964,
+      "sha256": "ecbbce2842f210371fe190710a9145d2316373c9311cc33670d0dafe27d0a264",
+      "source": "User-provided attachment 791076a8-d92e-4265-916d-89315a878664.png",
+      "sourceSha256": "5379c9d48d4b89352c240063bf3b560768ce022885961e6eecfee71959d5b101",
+      "received": "2026-12-15",
+      "processing": "Full canvas and original 862 by 1824 dimensions preserved; encoded as WebP at quality 90. No cropping or changes to the artwork."
+    },
+    {
+      "file": "assets/products/buddy/homepage-phone.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 138888,
+      "sha256": "d7bdf1039be71ebfd1a09332ab02c869dd49b4ccc843b9ce6827bcde6741ff59",
+      "source": "User-provided attachment 7018571c-2dab-4803-be07-5728253590bb.png",
+      "sourceSha256": "9f667c2fd51049f1f6c0e47f81c65d768f2684ef384da3896f5c7c027c85f8b2",
+      "received": "2026-12-15",
+      "processing": "Original 1672 by 941 canvas preserved; encoded as WebP at quality 90 for website delivery."
+    },
+    {
+      "file": "assets/brand/aalo-horizontal.svg",
+      "bytes": 1703,
+      "sha256": "2f22b788310f368f4dce977390c0f6a5720012e7907275021c0fc83ff77f807d",
+      "width": 776,
+      "height": 240,
+      "hasAlpha": true,
+      "source": "Founder-supplied aalo_horizontal.svg",
+      "processing": "Removed the background rectangle, tightened the viewBox and retained the original paths."
+    },
+    {
+      "file": "assets/brand/aalo-share.png",
+      "bytes": 19741,
+      "sha256": "41a7f1c6f841382444391fef2fbf723c9433876a42284791386224af719d8ed4",
+      "width": 1200,
+      "height": 630,
+      "hasAlpha": true,
+      "source": "assets/brand/aalo-horizontal.svg",
+      "processing": "Transparent web share preview with Education for everyone. typeset in Manrope."
+    },
+    {
+      "file": "assets/brand/aalo-vertical.png",
+      "bytes": 29829,
+      "sha256": "52cfe37feb9fcc3898855bf05777dbd9e07ecff55cc23996293d26d12e7d1965",
+      "width": 988,
+      "height": 1464,
+      "hasAlpha": true,
+      "source": "Founder-supplied aalo_vertical.png",
+      "processing": "Converted the yellow field to transparency, preserved the edges of the black mark and trimmed the margins."
+    },
+    {
+      "file": "assets/generated/aaloapp-phone-aalo.webp",
+      "bytes": 191196,
+      "sha256": "8b06428cc61b8afdc01d590372c87c90fbf9a9bbb6f32924adf393feed41c869",
+      "width": 1122,
+      "height": 1402,
+      "hasAlpha": true,
+      "source": "assets/generated/aaloapp-phone-transparent.png",
+      "processing": "Updated the phone mockup with the horizontal wordmark and tagline."
+    },
+    {
+      "file": "assets/generated/aalodot-aalo.webp",
+      "bytes": 184424,
+      "sha256": "e058e6fbc393fc90f9dbe276753aee146d51cf4ac5d4d8f41c54559d92098015",
+      "width": 1254,
+      "height": 1254,
+      "hasAlpha": true,
+      "source": "assets/generated/aalodot.png",
+      "processing": "Replaced the printed device logo with the supplied vertical mark."
+    },
+    {
+      "file": "assets/generated/hero-aalo.webp",
+      "bytes": 154076,
+      "sha256": "6b3a9ab78dce149b9d083e28c5ab79cf00ac9dfb59937af1cf0f1e58ed966574",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "source": "assets/generated/hero.png",
+      "processing": "Replaced the printed device logo with the supplied vertical mark."
+    },
+    {
+      "file": "assets/products/aalodot-20261221.png",
+      "bytes": 2997328,
+      "sha256": "64811223b445685d0ef1fef8e4f2fe87308b38cc8495ff80bb268c33e24d3c23",
+      "width": 1254,
+      "height": 1254,
+      "hasAlpha": true,
+      "source": "assets/products/aalodot-enhanced-20261201.png",
+      "processing": "Reused the clear corner from aalodot-overview.png. Updated the corner and device using the two supplied marks."
+    },
+    {
+      "file": "assets/responsive/aalodot-20261221-1254.webp",
+      "bytes": 184694,
+      "sha256": "6680b4c21d65a40e5b57a669094d9587eb276e5c4b04155b6f318307ff8afc41",
+      "width": 1254,
+      "height": 1254,
+      "hasAlpha": false,
+      "source": "assets/products/aalodot-20261221.png",
+      "processing": "Responsive WebP, quality 92."
+    },
+    {
+      "file": "assets/responsive/aalodot-20261221-480.webp",
+      "bytes": 45624,
+      "sha256": "7baf738f8f40f7a20be146182ab95ed5d44d347901b716c9b03a4d6edaf425c2",
+      "width": 480,
+      "height": 480,
+      "hasAlpha": false,
+      "source": "assets/products/aalodot-20261221.png",
+      "processing": "Responsive WebP, quality 92."
+    },
+    {
+      "file": "assets/responsive/aalodot-20261221-800.webp",
+      "bytes": 93786,
+      "sha256": "cedc74d6f7123add0a3ffb7c3ef471789073f41c7def4ea26e292eb9c51ac62e",
+      "width": 800,
+      "height": 800,
+      "hasAlpha": false,
+      "source": "assets/products/aalodot-20261221.png",
+      "processing": "Responsive WebP, quality 92."
+    },
+    {
+      "file": "assets/videos/aalodot-aalo-preview.mp4",
+      "bytes": 2299995,
+      "sha256": "f4790e5de4c2f9e36aa6cb14b2de780cb325b34d21a7e34f4a1837dde019fe86",
+      "source": "assets/videos/aalodot-preview.mp4",
+      "processing": "Tracked the vertical logo over 193 device frames. Retained the original audio stream."
+    },
+    {
+      "file": "assets/videos/aalodot-aalo-preview.webp",
+      "bytes": 53854,
+      "sha256": "da994c139f2454e552474a515f7d6e5757b04f57b0511fd94f688bb123ae5e32",
+      "width": 1280,
+      "height": 720,
+      "hasAlpha": false,
+      "source": "assets/videos/aalodot-aalo-preview.mp4",
+      "processing": "Poster from the updated first frame."
     }
   ]
 }

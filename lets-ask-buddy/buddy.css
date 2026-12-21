@@ -1,0 +1,114 @@
+/* Buddy uses the shared AaloPro typography, colour and spacing tokens. */
+.buddy-page { --buddy-paper: #fff9e5; --buddy-green: #245b41; color: var(--ink); }
+.buddy-page .container { inline-size: min(1280px, calc(100% - 96px)); }
+.buddy-page .breadcrumbs { padding-block: 24px; }
+.buddy-page .breadcrumbs a { min-block-size: 44px; display: inline-flex; align-items: center; }
+.buddy-page .button { white-space: normal; text-align: center; }
+.buddy-hero { background: var(--buddy-paper); padding-block: 48px 64px; }
+.buddy-hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 64px; }
+.buddy-hero-copy { min-inline-size: 0; }
+.buddy-identity { display: flex; align-items: center; gap: 16px; margin-block-end: 24px; }
+.buddy-identity img { inline-size: 64px; block-size: 64px; border-radius: 16px; }
+.buddy-identity strong { display: block; font: var(--heading-6); }
+.buddy-identity span { display: block; margin-block-start: 4px; font: var(--body-6); color: var(--muted); }
+.buddy-hero h1 { font: var(--heading-1); letter-spacing: -.045em; max-inline-size: 680px; }
+.buddy-hero h1 span { display: block; color: inherit; margin-block-start: 8px; }
+.buddy-hero h1 mark { display: inline-block; color: var(--ink); background: var(--yellow); padding: 4px; }
+.buddy-lead { font: var(--title-2); color: #484848; margin-block-start: 24px; max-inline-size: 46ch; }
+.buddy-primary-action { margin-block-start: 32px; }
+.buddy-available { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font: var(--body-6); margin-block-start: 16px; }
+.buddy-available img { inline-size: 24px; block-size: 16px; object-fit: contain; }
+.buddy-hero-art { margin: 0; min-inline-size: 0; }
+.buddy-screens { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; max-inline-size: 480px; margin-inline: auto; }
+.buddy-screens img { inline-size: 100%; block-size: auto; border-radius: 16px; box-shadow: 0 16px 32px #402c0014; }
+.buddy-screens img:last-child { margin-block-start: 48px; }
+.buddy-hero-art figcaption { font: var(--caption-5); color: var(--muted); margin-block-start: 16px; text-align: center; }
+.buddy-proof { background: #181818; color: #fff; }
+.buddy-proof-list { margin-block: 0; padding-block: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.buddy-proof-list dt { font: var(--heading-5); color: var(--yellow); }
+.buddy-proof-list dd { font: var(--body-6); color: #deded8; margin: 8px 0 0; }
+.buddy-section { padding-block: 80px; }
+.buddy-section-heading { max-inline-size: 680px; }
+.buddy-section-heading h2 { font: var(--heading-2); letter-spacing: -.035em; }
+.buddy-section-heading > p:last-child { font: var(--body-3); color: var(--muted); margin-block-start: 24px; max-inline-size: 60ch; }
+.buddy-impact-heading { display: grid; grid-template-columns: 1.45fr 1fr; gap: 64px; align-items: start; }
+.buddy-pilot { padding: 32px; border-radius: 16px; background: var(--buddy-paper); }
+.buddy-pilot strong { display: block; font: var(--heading-1); letter-spacing: -.04em; }
+.buddy-pilot h3 { font: var(--heading-6); margin-block-start: 12px; }
+.buddy-pilot p { font: var(--body-6); color: var(--muted); margin-block-start: 16px; }
+.buddy-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-block-start: 48px; }
+.buddy-benefits article { min-inline-size: 0; }
+.buddy-benefits .icon { inline-size: 32px; block-size: 32px; margin-block-end: 24px; fill: currentColor; stroke: none; --icon-accent: var(--yellow); }
+.buddy-benefits h3 { font: var(--heading-6); }
+.buddy-benefits p { font: var(--body-3); color: var(--muted); margin-block-start: 12px; }
+.buddy-impact-note { font: var(--body-6); color: var(--muted); margin-block-start: 32px; max-inline-size: 80ch; }
+.buddy-how { background: #f5f5f5; }
+.buddy-how-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.buddy-steps { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 32px; counter-reset: step; }
+.buddy-steps li { counter-increment: step; display: grid; grid-template-columns: 32px 1fr; gap: 16px; }
+.buddy-steps li::before { content: counter(step, decimal-leading-zero); font: var(--caption-3); color: var(--muted); padding-block-start: 4px; }
+.buddy-steps h3 { font: var(--heading-6); }
+.buddy-steps p { font: var(--body-3); color: var(--muted); margin-block-start: 8px; }
+.buddy-practice { margin: 0; }
+.buddy-practice img { inline-size: min(100%, 280px); block-size: auto; border-radius: 16px; margin-inline: auto; }
+.buddy-practice figcaption { font: var(--caption-5); text-align: center; color: var(--muted); max-inline-size: 36ch; margin: 16px auto 0; }
+.buddy-promise { background: var(--yellow); padding-block: 80px; }
+.buddy-promise h2 { font: var(--heading-2); letter-spacing: -.035em; max-inline-size: 680px; }
+.buddy-promise h2 > span { display: block; }
+.buddy-promise h2 > span + span { margin-block-start: 16px; }
+.buddy-promise p { font: var(--body-3); margin-block-start: 32px; max-inline-size: 56ch; }
+.buddy-faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; }
+.buddy-page .faq-list summary { font: var(--body-1); }
+.buddy-page .faq-answer { font: var(--body-3); }
+.buddy-page .faq-answer a { text-decoration: underline; text-underline-offset: 4px; }
+.buddy-final { padding-block: 48px; background: var(--buddy-paper); }
+.buddy-final .container { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 32px; }
+.buddy-final h2 { font: var(--heading-3); max-inline-size: 680px; }
+.buddy-final p { font: var(--body-3); margin-block-start: 12px; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .buddy-promise.is-animated .buddy-word { opacity: .3; transition: opacity 500ms var(--ease-out); }
+  .buddy-promise.is-animated .buddy-word.is-visible { opacity: 1; }
+}
+@media (max-width: 1100px) {
+  .buddy-hero-grid { gap: 32px; }
+  .buddy-hero h1 { font: var(--heading-2); }
+  .buddy-screens { gap: 16px; }
+  .buddy-how-grid { gap: 48px; }
+}
+@media (max-width: 960px) {
+  .buddy-page .container { inline-size: calc(100% - 48px); }
+  .buddy-hero h1 { font: var(--heading-3); }
+  .buddy-lead { font: var(--body-3); }
+  .buddy-hero-grid { grid-template-columns: 1.1fr 1fr; }
+  .buddy-section-heading h2, .buddy-promise h2 { font: var(--heading-3); }
+  .buddy-impact-heading, .buddy-faq { gap: 32px; }
+  .buddy-benefits { gap: 24px; }
+}
+@media (max-width: 720px) {
+  .buddy-page .container { inline-size: calc(100% - 32px); }
+  .buddy-page .breadcrumbs { padding-block: 8px; gap: 8px; flex-wrap: wrap; }
+  .buddy-hero { padding-block: 32px 40px; }
+  .buddy-hero-grid, .buddy-impact-heading, .buddy-how-grid, .buddy-faq { grid-template-columns: 1fr; gap: 40px; }
+  .buddy-identity { gap: 12px; margin-block-end: 24px; }
+  .buddy-identity img { inline-size: 48px; block-size: 48px; border-radius: 8px; }
+  .buddy-hero h1 { font: var(--heading-3); }
+  .buddy-lead { margin-block-start: 24px; }
+  .buddy-primary-action { margin-block-start: 24px; }
+  .buddy-screens { max-inline-size: 400px; }
+  .buddy-screens img:last-child { margin-block-start: 32px; }
+  .buddy-proof-list { grid-template-columns: 1fr; gap: 24px; }
+  .buddy-proof-list > div { display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px; align-items: center; }
+  .buddy-proof-list dt { font: var(--heading-6); }
+  .buddy-proof-list dd { margin: 0; }
+  .buddy-section, .buddy-promise { padding-block: 48px; }
+  .buddy-benefits { grid-template-columns: 1fr; gap: 32px; margin-block-start: 40px; }
+  .buddy-benefits .icon { margin-block-end: 16px; }
+  .buddy-pilot { padding: 24px; }
+  .buddy-pilot strong { font: var(--heading-2); }
+  .buddy-final h2 { font: var(--heading-4); }
+}
+@media (forced-colors: active) {
+  .buddy-hero, .buddy-proof, .buddy-pilot, .buddy-how, .buddy-promise, .buddy-final { background: Canvas; color: CanvasText; }
+  .buddy-proof-list dt, .buddy-proof-list dd, .buddy-hero h1 mark { color: CanvasText; background: Canvas; }
+  .buddy-screens img, .buddy-practice img { border: 1px solid CanvasText; }
+}
