@@ -47,7 +47,8 @@ const output = process.env.AALOPRO_VERIFY_OUTPUT || path.join(root, 'reports/hom
      benefits: document.querySelectorAll('#classic-content .why-grid article').length,
      testimonials: document.querySelectorAll('#classic-content .testimonial').length,
      stats: document.querySelectorAll('#classic-content .stat').length,
-     appAvailability: document.querySelector('.app-card .product-availability').innerText,
+     appAvailability: document.querySelector('.app-card .product-availability').textContent,
+     appMarkets: [...document.querySelectorAll('.app-markets li')].map(item => item.textContent),
      removedFooterText: document.querySelector('footer').innerText.includes('Bangladesh services:')
     };
    });
@@ -78,7 +79,8 @@ const output = process.env.AALOPRO_VERIFY_OUTPUT || path.join(root, 'reports/hom
    assert.ok(state.singaporeProduct.y + state.singaporeProduct.height <= state.productCards[0].y, 'Miss Aalo must lead the product section without overlap');
    assert.deepEqual(state.productButtons, ['Explore AaloApp', 'Explore AaloDot']);
    assert.equal(state.benefits, 4); assert.equal(state.testimonials, 3); assert.equal(state.stats, 4);
-   assert.match(state.appAvailability, /Available on Android/);
+   assert.equal(state.appAvailability, 'Available on Android · Price starting from US$4 per month');
+   assert.deepEqual(state.appMarkets, state.liveMarkets);
    if (width > 720) assert.ok(Math.abs(state.productCards[0].y - state.productCards[1].y) < 1, 'Desktop product cards must sit side by side');
    else assert.ok(state.productCards[1].y >= state.productCards[0].y + state.productCards[0].height, 'Mobile product cards must stack without overlap');
    assert.equal(state.removedFooterText, false);

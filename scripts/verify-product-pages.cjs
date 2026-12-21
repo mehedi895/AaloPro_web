@@ -48,23 +48,35 @@ const routes = ['', 'aaloapp/', 'aalodot/', 'miss-aalo/'];
         assert.ok(result.cards.every(c => c.artworkClearance > 0 && c.featureClearance > 0 && c.purchaseFits), JSON.stringify(result.cards));
         if (route) {
           assert.ok(result.schemaTypes.includes('BreadcrumbList'));
-          if (route === 'aaloapp/') {
-            const phone = page.locator('.detail-hero .splash-phone img');
-            assert.match(await phone.getAttribute('src'), /aalo-apa-primary-learning\.webp$/);
-            const art = await phone.boundingBox();
+          if (route === 'aaloapp/' || route === 'aalodot/') {
+            const isApp = route === 'aaloapp/';
+            const product = page.locator('.detail-art-stage img');
+            assert.match(await product.getAttribute('src'), isApp ? /aalo-apa-primary-learning\.webp$/ : /aalodot-aalo\.webp$/);
+            const art = await product.boundingBox();
             const copy = await page.locator('.detail-hero-copy').boundingBox();
-            assert.ok(width > 760 ? art.x + art.width <= copy.x : art.y >= copy.y + copy.height, 'AaloApp hero order');
+            assert.ok(width > 760 ? art.x + art.width <= copy.x : art.y >= copy.y + copy.height, route + ' hero order');
             const accent = page.locator('.detail-hero h1 mark');
-            assert.equal(await accent.innerText(), 'On your phone.');
+            assert.equal(await accent.innerText(), isApp ? 'On your phone.' : 'Big questions.');
+            assert.equal(await page.locator('.detail-hero h1').evaluate(el => getComputedStyle(el).color), 'rgb(0, 0, 0)');
             assert.deepEqual(await accent.evaluate(el => {
               const style = getComputedStyle(el);
               return [style.color, style.backgroundColor, el.clientHeight < 2 * parseFloat(style.lineHeight)];
-            }), ['rgb(0, 0, 0)', 'rgb(255, 206, 0)', true]);
-            assert.deepEqual(await page.locator('.app-choice h3').allTextContents(), ['Aalo Apa: Primary Learning 🇧🇩', 'Miss Aalo: Primary Chinese 🇸🇬']);
-            assert.deepEqual(await page.locator('.app-choice-audience').allTextContents(), ['আলো আপা: প্রাথমিক শিক্ষা', '阿洛老师：小学华文']);
+            }), ['rgb(255, 206, 0)', 'rgba(0, 0, 0, 0)', true]);
+          }
+          if (route === 'aaloapp/') {
+            assert.deepEqual(await page.locator('#pricing .detail-price-value').allTextContents(), ['BDT 499/month', 'SGD 9.99/month', 'IDR 95,000/month']);
+            assert.deepEqual(await page.locator('.app-choice-status').allTextContents(), ['Available now', 'Available now', 'Planned']);
+            assert.equal(await page.locator('#ibu-aalo .button').getAttribute('href'), '#ibu-aalo-price');
+            assert.match(await page.locator('#ibu-aalo-price').innerText(), /Planned price for Indonesia/);
+            for (const selector of ['.app-choice h3', '.detail-price h3']) {
+              assert.deepEqual(await page.locator(selector).allTextContents(), ['Aalo Apa: Primary Learning 🇧🇩', 'Miss Aalo: Primary Chinese 🇸🇬', 'Ibu Aalo: Primary Learning 🇮🇩']);
+            }
+            for (const selector of ['.app-choice-audience', '.app-price-local']) {
+              assert.deepEqual(await page.locator(selector).allTextContents(), ['আলো আপা: প্রাথমিক শিক্ষা', '阿洛老师：小学华文', 'Belajar untuk Anak SD']);
+            }
             assert.equal(await page.locator('.detail-hero a[href*="play.google.com"]').count(), 0);
             assert.equal(await page.locator('a[href*="play.google.com"]').count(), 2);
-            const downloads = await page.locator('.app-choice-actions a').evaluateAll(links => links.map(a => new URL(a.href).searchParams.get('id')));
+            const downloads = await page.locator('.app-choice-actions a[href*="play.google.com"]').evaluateAll(links => links.map(a => new URL(a.href).searchParams.get('id')));
             assert.deepEqual(downloads, ['com.aalopro.bd.aaloapp', 'com.aalopro.sg.aaloapp']);
             assert.equal(/secondary/i.test(await page.locator('main').textContent()), false);
             assert.equal(await page.locator('.detail-hero a[href="#editions"]').count(), 1);

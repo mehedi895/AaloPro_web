@@ -252,7 +252,14 @@
 #classic-content .aalo-meaning strong { color: var(--ink); font-weight: 600; }
 
 
-#classic-content .app-listing-summary { text-align: center; }
-#classic-content .bd-app-name { font: var(--button-md); text-wrap: balance; }
-#classic-content .bd-bangla { font: var(--button-sm); font-family: "Aalo Bangla",var(--font-body); margin-block: 4px; }
+#classic-content .app-listing-summary { container-type: inline-size; text-align: center; }
+#classic-content .app-summary-title { font: var(--button-md); text-wrap: balance; }
+#classic-content .app-markets { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin-block: 4px; padding: 0; list-style: none; font: var(--button-sm); }
+#classic-content .app-markets li { display: inline-flex; align-items: center; gap: 4px; }
+#classic-content .app-markets img { width: 18px; height: 12px; object-fit: cover; border-radius: 2px; outline: 1px solid #00000022; }
 #classic-content .app-listing-summary .product-availability { font: var(--caption-5); margin: 0; }
+#classic-content .app-listing-summary .product-availability span { display: inline-block; }
+@container (max-width: 320px) {
+  #classic-content .app-listing-summary .product-availability .app-separator { display: none; }
+  #classic-content .app-listing-summary .product-availability span:last-child { display: block; }
+}

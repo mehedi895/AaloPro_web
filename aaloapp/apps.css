@@ -1,35 +1,30 @@
-/* The two available apps share one clear listing and separate download links. */
-.detail-app .app-hero-logo { inline-size: min(248px, 75%); block-size: auto; margin-block-end: 24px; }
-.detail-app .detail-hero-copy { min-inline-size: 0; }
-.detail-app .detail-hero h1 { font-size: clamp(2.25rem, 12vw, 3rem); line-height: 1.1; color: var(--ink); }
-.detail-app .detail-hero mark { display: inline-block; margin-block-start: 8px; padding: 0 12px 8px; background: var(--yellow); color: var(--ink); border-radius: 8px; }
-.detail-app .detail-lead { max-inline-size: 46ch; text-wrap: pretty; }
-@media (min-width: 761px) {
-  .detail-app .detail-hero { grid-template-columns: 1fr 1.1fr; }
-  .detail-app .detail-hero h1 { font-size: clamp(2.75rem, 6vw, 3.75rem); }
-  .detail-app .detail-art { grid-area: 1 / 1; }
-  .detail-app .detail-hero-copy { grid-area: 1 / 2; }
-}
-.detail-app .detail-art-stage { aspect-ratio: 1; min-block-size: 0; overflow: visible; background: #fff; border: 0; }
-.detail-app .detail-art-stage::before { inline-size: 82%; block-size: 82%; border: 0; box-shadow: none; background: var(--yellow); }
+/* Country listings and pricing use the same column widths. */
+.detail-app .detail-art-stage::before { content: ""; position: absolute; z-index: -1; inline-size: 82%; block-size: 82%; border-radius: 50%; background: var(--yellow); }
 .detail-app .splash-phone { inline-size: 45%; padding: 1.35%; }
 .detail-app .app-subject { white-space: nowrap; }
 .detail-app .app-flag { font: var(--heading-6); vertical-align: middle; }
-.detail-app .app-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-block-start: 32px; }
-.detail-app .app-choice { container: app-choice / inline-size; display: flex; flex-direction: column; min-inline-size: 0; padding: 32px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.detail-app .app-choices, .detail-app .detail-price-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.detail-app .app-choices { margin-block-start: 32px; }
+.detail-app .app-choice { container: app-choice / inline-size; display: flex; flex-direction: column; min-inline-size: 0; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
 .detail-app .app-choice-country { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font: var(--body-6); }
 .detail-app .app-choice-country > span:first-child { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
 .detail-app .app-choice-status { padding: 4px 8px; border-radius: 4px; font: var(--caption-3); color: var(--ink); background: var(--yellow); }
 .detail-app .app-choice h3 { font: var(--heading-4); letter-spacing: -.035em; margin-block-start: 16px; text-wrap: balance; }
 .detail-app .app-choice h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .detail-app .app-choice-audience { font: var(--body-1); color: var(--ink); margin-block-start: 8px; }
-.detail-app .app-choice-audience[lang=bn] { font-family: "Aalo Bangla",var(--font-body); }
+.detail-app [lang=bn] { font-family: "Aalo Bangla",var(--font-body); }
 .detail-app .app-choice-description { font: var(--body-3); color: var(--ink); margin-block-start: 16px; max-inline-size: 52ch; text-wrap: pretty; }
 .detail-app .app-choice-actions { margin-block-start: auto; padding-block-start: 24px; }
 .detail-app .app-choice-actions .button { display: flex; justify-content: center; inline-size: 100%; min-block-size: 48px; padding: 8px 16px; border-radius: 8px; font: var(--button-md); white-space: normal; text-align: center; background: var(--ink); color: #fff; box-shadow: none; }
 .detail-app .app-choice-actions .button:hover { background: var(--ink); }
-.detail-app .app-price-link { font: var(--heading-5); margin-block: 24px 16px; }
-.detail-app .app-price-link a { text-decoration: underline; text-underline-offset: 4px; }
+.detail-app .app-choice-actions .button-outline { background: #fff; color: var(--ink); }
+.detail-app .detail-pricing-layout { grid-template-columns: 1fr; gap: 24px; }
+.detail-app .detail-price { padding: 24px; border-radius: 16px; }
+.detail-app .detail-price h3 { font: var(--body-1); }
+.detail-app .detail-price .app-price-local { margin-block-start: 4px; font-size: .875rem; line-height: 1.25rem; }
+.detail-app .detail-price-value { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; font: var(--heading-3); letter-spacing: -.035em; margin-block: 16px 8px; }
+.detail-app .detail-price-value span { font: var(--button-sm); margin: 0; }
+.detail-app .detail-price > p:last-child { font: var(--body-6); }
 .detail-app .detail-pricing .detail-section-heading a { text-decoration: underline; text-underline-offset: 4px; }
 @container app-choice (max-width: 350px) {
   .detail-app .app-choice h3 { font: var(--heading-5); }
@@ -38,11 +33,14 @@
 @container app-choice (max-width: 240px) {
   .detail-app .app-choice h3 { font: var(--heading-6); }
 }
-@media (max-width: 760px) {
-  .detail-app .app-hero-logo { inline-size: min(208px, 75%); margin-block-end: 16px; }
-  .detail-app .app-choices { grid-template-columns: 1fr; }
-  .detail-app .app-choice { padding: 24px; }
-  .detail-app .detail-price-grid { grid-template-columns: 1fr; gap: 16px; }
+@media (max-width: 1100px) {
+  .detail-app .app-choices, .detail-app .detail-price-grid { gap: 16px; }
+  .detail-app .app-choice, .detail-app .detail-price { padding: 16px; }
+  .detail-app .detail-price-value { font: var(--heading-4); }
+}
+@media (max-width: 960px) {
+  .detail-app .app-choices, .detail-app .detail-price-grid { grid-template-columns: 1fr; }
+  .detail-app .app-choice, .detail-app .detail-price { padding: 24px; }
 }
 @media (forced-colors: active) {
   .detail-app .app-choice, .detail-app .app-choice-status { background: Canvas; color: CanvasText; border-color: CanvasText; }
