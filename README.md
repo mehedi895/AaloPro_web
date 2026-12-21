@@ -2,9 +2,17 @@
 
 Recovered on 16 October 2026 after the working files were accidentally deleted. The latest layout was reconstructed from this task's edit history, with the surviving original brand images, generated artwork, phone cutout, flags, and Git-backed testimonial portraits. The downloaded Nunito Sans and Kalam fonts and Singapore flag match the original file hashes.
 
+## AaloApp and AaloDot — 21 December 2026 (published)
+
+The product wordmarks use the supplied transparent SVGs. Website colours are black, white and yellow `#FFCE00`. The AaloApp hero places the Aalo Apa illustration on the left on desktop and below the headline and links on mobile.
+
+The two Google Play links are in the listings at `/aaloapp/#editions`. They use the existing app IDs for Aalo Apa: Primary Learning (আলো আপা: প্রাথমিক শিক্ষা) and Miss Aalo: Primary Chinese (阿洛老师：小学华文). The old Singapore page redirects to `/miss-aalo/`, preserving the pilot impact link. The build excludes the retired Buddy icon and artwork.
+
+Published to aalopro.com on `red-snow-e6ee` as `e4f42030-e322-468b-8844-a7bc8ea3b953`. The 118-file build passed local product and homepage checks. All 32 updated public paths returned the expected content. Live checks also covered three redirects, removal of the icon, both app links, and desktop and mobile layouts.
+
 ## AALO identity — 21 December 2026 (published)
 
-Use AALO in titles, headings and navigation, and Aalo in paragraphs. Preserve the spelling of AaloApp, AaloDot, Ask Ms. Aalo and Let’s Ask Buddy. The homepage title is “AALO | Education for everyone.” The header shows the transparent lowercase logo on its own. The footer places “Affordable Alternative Learning Opportunities.” in white below the logo, with both left edges aligned. The homepage explains AALO in About. The existing legal company names, domain, account links and app identifiers stay in place. The supplied vertical mark appears on AaloDot in stills and the preview video. The updated video retains the original audio. Original media is retained separately from the new versions. See asset-manifest.json for provenance.
+Use AALO in titles, headings and navigation, and Aalo in paragraphs. Preserve the spelling of AaloApp, AaloDot, Aalo Apa and Miss Aalo. The homepage title is “AALO | Education for everyone.” The header shows the transparent lowercase logo on its own. The footer places “Affordable Alternative Learning Opportunities.” in white below the logo, with both left edges aligned. The homepage explains AALO in About. The existing legal company names, domain, account links and app identifiers stay in place. The supplied vertical mark appears on AaloDot in stills and the preview video. The updated video retains the original audio. Original media is retained separately from the new versions. See asset-manifest.json for provenance.
 
 The build has 125 files. Modern Web Guidance informed the responsive logo sizing and accessible names. Local checks covered nine pages at six widths, homepage navigation at 11 widths, product pages with and without JavaScript, and both videos. All 28 changed paths matched the live build. Browser checks passed at 1440px and 390px. On a cold request, the host can return a full video instead of the requested range. Playback works, but seeking may restart the clip on the first load. See reports/aalo-brand-2026-12-21/ for the checks.
 

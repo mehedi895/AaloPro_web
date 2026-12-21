@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const base = process.argv[2] || 'http://127.0.0.1:8080/';
 const output = process.env.AALOPRO_VERIFY_OUTPUT || path.join(root, 'reports/modern-web-2026-11-16/after');
-const routes = ['', 'aaloapp/', 'aalodot/', 'terms/', 'privacy/', 'bangladesh/'];
+const routes = ['', 'aaloapp/', 'aalodot/', 'miss-aalo/', 'terms/', 'privacy/', 'bangladesh/'];
 const result = { date: '2026-12-01', base, pages: [], consentKeyboard: [], noJavaScript: [], accessibilityViolations: [], errors: [] };
 fs.mkdirSync(output, { recursive: true });
 (async () => {
@@ -43,6 +43,7 @@ fs.mkdirSync(output, { recursive: true });
     assert.equal(state.h1Count, 1);
     assert.match(await page.title(), /\bAALO\b/);
     assert.equal(await page.locator('header .brand-tagline').count(), 0);
+    assert.equal(await page.locator('header').first().evaluate(n => getComputedStyle(n).backgroundColor), 'rgb(255, 206, 0)');
     const footerText = page.locator('.footer-identity .brand-tagline, .foundation-definition');
     assert.equal(await footerText.textContent(), 'Affordable Alternative Learning Opportunities.');
     assert.equal(await footerText.evaluate(n => getComputedStyle(n).color), 'rgb(255, 255, 255)');
@@ -112,7 +113,7 @@ fs.mkdirSync(output, { recursive: true });
    if (!route) {
     await page.getByRole('link', { name: 'Our Markets', exact: true }).first().click();
     assert.equal(new URL(page.url()).hash, '#markets');
-    for (const [country, target] of [['Bangladesh', '/bangladesh/en/'], ['Singapore', '/lets-ask-buddy/']]) {
+    for (const [country, target] of [['Bangladesh', '/bangladesh/en/'], ['Singapore', '/miss-aalo/']]) {
      await page.locator('.market-country[href]').filter({ hasText: country }).click();
      assert.equal(new URL(page.url()).pathname, target);
      await page.goBack();

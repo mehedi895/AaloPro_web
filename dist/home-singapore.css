@@ -1,37 +1,40 @@
 /* Singapore launch additions preserve the restored homepage sections. */
-.hero-live { display: inline-flex; align-items: center; gap: 12px; max-inline-size: 100%; margin-block-end: 24px; padding: 8px 12px; min-block-size: 44px; border: 1px solid #6e6e65; border-radius: 8px; color: #fff; font: var(--button-sm); transition: background-color 300ms var(--ease-out); }
-.hero-live:hover { background: #313131; }
+.hero-live { display: inline-flex; align-items: center; gap: 12px; max-inline-size: 100%; margin-block-end: 24px; padding: 8px 12px; min-block-size: 44px; border: 1px solid var(--ink); border-radius: 8px; color: #fff; font: var(--button-sm); transition: background-color 300ms var(--ease-out); }
+.hero-live:hover { background: var(--ink); }
 .hero-live:active { transform: translateY(1px); }
 .live-flags { display: flex; gap: 4px; flex: none; }
 .live-flags img { inline-size: 24px; block-size: 16px; object-fit: cover; }
 /* Equal live-country frames; crop only the plain outer edges, without stretching. */
 a.market-country .market-flag img { aspect-ratio: 3 / 2; object-fit: cover; }
 .market-state { font: var(--caption-3); color: var(--muted); }
-.market-state.is-live { color: #245b41; background: #edf5e9; padding: 4px 8px; border-radius: 4px; }
-#classic-content .home-buddy { container: buddy / inline-size; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px 32px; max-inline-size: 1120px; margin: 32px auto; padding: 32px; border-radius: 16px; background: #fff9e5; color: #181818; }
-#classic-content .home-buddy :where(h3,p,strong,span,a,figcaption) { font-family: var(--font-body); }
-#classic-content .home-buddy-copy { display: grid; gap: 24px; min-inline-size: 0; }
-#classic-content .home-buddy-heading { grid-column: 1; grid-row: 1; min-inline-size: 0; }
-#classic-content .home-buddy-message { grid-column: 1; grid-row: 2; min-inline-size: 0; }
-#classic-content .home-buddy-status { font: var(--body-6); color: #245b41; }
-#classic-content .home-buddy-identity { display: flex; align-items: center; gap: 12px; margin-block-start: 12px; }
-#classic-content .home-buddy-identity img { inline-size: 48px; block-size: 48px; border-radius: 8px; flex: none; }
-#classic-content .home-buddy h3 { font: var(--heading-3); letter-spacing: -.035em; }
-#classic-content .home-buddy-tagline { font: var(--heading-5); text-wrap: balance; }
-#classic-content .home-buddy-description { font: var(--body-3); color: #626262; max-inline-size: 60ch; margin-block-start: 16px; text-wrap: pretty; }
-#classic-content .home-buddy-description + .home-buddy-description { margin-block-start: 12px; }
-#classic-content .home-buddy-footer { grid-column: 1; grid-row: 3; display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 16px 24px; }
-#classic-content .home-buddy .button { font: var(--button-md); padding: 8px 16px; min-block-size: 48px; border-radius: 8px; white-space: normal; text-align: center; background: #181818; box-shadow: none; color: #fff; transition: transform 500ms var(--ease-out), background-color 300ms var(--ease-out); }
-#classic-content .home-buddy .button:hover { background: #313131; transform: translateY(-2px); }
-#classic-content .home-buddy .button:active { transform: translateY(1px) scale(.98); }
-#classic-content .home-buddy-art { grid-column: 2; grid-row: 1; inline-size: clamp(360px, 44cqi, 464px); margin: 0; }
-#classic-content .home-buddy-art img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 80% center; border-radius: 16px; }
+.market-state.is-live { color: var(--ink); background: var(--yellow); padding: 4px 8px; border-radius: 4px; }
+#classic-content .home-sg { container: singapore / inline-size; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px 32px; max-inline-size: 1120px; margin: 32px auto; padding: 32px; border: 2px solid var(--yellow); border-radius: 16px; background: #fff; color: var(--ink); }
+#classic-content .home-sg :where(h3,p,strong,span,a,figcaption) { font-family: var(--font-body); }
+#classic-content .home-sg-copy { display: grid; gap: 24px; min-inline-size: 0; }
+#classic-content .home-sg-heading { grid-column: 1; grid-row: 1; min-inline-size: 0; }
+#classic-content .home-sg-message { grid-column: 1; grid-row: 2; min-inline-size: 0; }
+#classic-content .home-sg-status { display: inline-block; padding: 4px 8px; border-radius: 4px; background: var(--yellow); font: var(--button-sm); color: var(--ink); }
+#classic-content .home-sg h3 { font: var(--heading-4); letter-spacing: -.035em; margin-block-start: 8px; text-wrap: balance; }
+#classic-content .home-sg h3 a { font: inherit; letter-spacing: inherit; text-wrap: balance; }
+#classic-content .home-sg h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+#classic-content .home-sg .sg-subject { white-space: nowrap; letter-spacing: inherit; }
+#classic-content .home-sg .sg-flag { font: var(--heading-6); vertical-align: middle; }
+#classic-content .home-sg-chinese { margin-block-start: 4px; font: var(--heading-6); color: var(--ink); }
+#classic-content .home-sg-tagline { font: var(--heading-5); text-wrap: balance; }
+#classic-content .home-sg-description { font: var(--body-3); color: var(--ink); max-inline-size: 60ch; margin-block-start: 16px; text-wrap: pretty; }
+#classic-content .home-sg-description + .home-sg-description { margin-block-start: 12px; }
+#classic-content .home-sg-footer { grid-column: 1; grid-row: 3; display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 16px 24px; }
+#classic-content .home-sg .button { font: var(--button-md); padding: 8px 16px; min-block-size: 48px; border-radius: 8px; white-space: normal; text-align: center; background: var(--ink); box-shadow: none; color: #fff; transition: transform 500ms var(--ease-out), background-color 300ms var(--ease-out); }
+#classic-content .home-sg .button:hover { background: var(--ink); transform: translateY(-2px); }
+#classic-content .home-sg .button:active { transform: translateY(1px) scale(.98); }
+#classic-content .home-sg-art { grid-column: 2; grid-row: 1; inline-size: clamp(352px, 43cqi, 456px); margin: 0; }
+#classic-content .home-sg-art img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1; object-fit: cover; object-position: 78% center; border-radius: 16px; }
 #classic-content .stats-context a, .home-questions a { text-decoration: underline; text-underline-offset: 4px; }
-.singapore-impact { padding-block: 64px; background: #f5f5f2; }
+.singapore-impact { padding-block: 64px; background: #fff; }
 .singapore-impact-heading { display: grid; grid-template-columns: 1.7fr 1fr; align-items: center; gap: 64px; }
 .singapore-impact h2 { font: var(--heading-3); letter-spacing: -.035em; max-inline-size: 680px; }
 .singapore-impact-intro { font: var(--body-3); color: var(--muted); max-inline-size: 62ch; margin-block-start: 24px; }
-.singapore-pilot-count { padding: 32px; background: #fff9e5; border-radius: 16px; }
+.singapore-pilot-count { padding: 32px; background: #fff; border-radius: 16px; }
 .singapore-pilot-count strong { display: block; font: var(--heading-1); letter-spacing: -.04em; }
 .singapore-pilot-count > span { display: block; font: var(--body-1); margin-block-start: 12px; }
 .singapore-pilot-count p { font: var(--body-6); color: var(--muted); margin-block-start: 16px; max-inline-size: 30ch; }
@@ -50,7 +53,7 @@ a.market-country .market-flag img { aspect-ratio: 3 / 2; object-fit: cover; }
   .hero-live { font: var(--caption-3); gap: 8px; }
   .market-country { gap: 12px; }
   .market-state { font: var(--caption-5); }
-  #classic-content .home-buddy { padding: 24px; gap: 16px; }
+  #classic-content .home-sg { padding: 24px; gap: 16px; }
   .singapore-impact { padding-block: 48px; }
   .singapore-impact-heading, .singapore-impact-benefits { grid-template-columns: 1fr; gap: 32px; }
   .singapore-impact h2 { font: var(--heading-4); }
@@ -58,26 +61,28 @@ a.market-country .market-flag img { aspect-ratio: 3 / 2; object-fit: cover; }
   .singapore-pilot-count strong { font: var(--heading-2); }
   .singapore-impact-benefits { margin-block-start: 32px; }
 }
-@container buddy (max-width: 640px) {
-  #classic-content .home-buddy-copy { display: contents; }
-  #classic-content .home-buddy-heading, #classic-content .home-buddy-footer { grid-column: 1 / -1; }
-  #classic-content .home-buddy-message { grid-column: 1 / -1; grid-row: 3; }
-  #classic-content .home-buddy-footer { grid-row: 4; }
-  #classic-content .home-buddy h3 { font: var(--heading-5); }
-  #classic-content .home-buddy-tagline { font: var(--heading-6); }
-  #classic-content .home-buddy-description { font: var(--body-6); }
-  #classic-content .home-buddy-art { grid-column: 1 / -1; grid-row: 2; inline-size: min(100%, 480px); justify-self: center; }
-  #classic-content .home-buddy-art img { aspect-ratio: 1672 / 941; object-fit: contain; border-radius: 8px; }
-  #classic-content .home-buddy-footer .button { flex: 0 1 auto; max-inline-size: 100%; font: var(--button-sm); }
+@container singapore (max-width: 780px) {
+  #classic-content .home-sg-copy { display: contents; }
+  #classic-content .home-sg-heading, #classic-content .home-sg-footer { grid-column: 1 / -1; }
+  #classic-content .home-sg-message { grid-column: 1 / -1; grid-row: 3; }
+  #classic-content .home-sg-footer { grid-row: 4; }
+  #classic-content .home-sg h3 { font: var(--heading-5); }
+  #classic-content .home-sg-tagline { font: var(--heading-6); }
+  #classic-content .home-sg-description { font: var(--body-6); }
+  #classic-content .home-sg-art { grid-column: 1 / -1; grid-row: 2; inline-size: min(100%, 480px); justify-self: center; }
+  #classic-content .home-sg-art img { aspect-ratio: 4 / 3; object-position: 88% center; border-radius: 8px; }
+  #classic-content .home-sg-footer .button { flex: 0 1 auto; max-inline-size: 100%; font: var(--button-sm); }
 }
-@container buddy (max-width: 280px) {
-  #classic-content .home-buddy-tagline { font: var(--body-1); }
+@container singapore (max-width: 280px) {
+  #classic-content .home-sg h3 { font: var(--heading-6); }
+  #classic-content .home-sg-chinese { font: var(--body-1); }
+  #classic-content .home-sg-tagline { font: var(--body-1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-live:active, #classic-content .home-buddy .button:hover, #classic-content .home-buddy .button:active { transform: none; }
+  .hero-live:active, #classic-content .home-sg .button:hover, #classic-content .home-sg .button:active { transform: none; }
 }
 @media (forced-colors: active) {
-  .hero-live, .market-state.is-live, #classic-content .home-buddy, .singapore-impact, .singapore-pilot-count { background: Canvas; color: CanvasText; }
+  .hero-live, .market-state.is-live, #classic-content .home-sg, .singapore-impact, .singapore-pilot-count { background: Canvas; color: CanvasText; }
   .hero-live { border-color: CanvasText; }
-  #classic-content .home-buddy .button { background: ButtonFace; color: ButtonText; border-color: ButtonText; }
+  #classic-content .home-sg .button { background: ButtonFace; color: ButtonText; border-color: ButtonText; }
 }

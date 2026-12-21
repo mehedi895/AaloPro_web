@@ -28,13 +28,13 @@ const output = process.env.AALOPRO_VERIFY_OUTPUT || path.join(root, 'reports/hom
      liveMarkets: [...document.querySelectorAll('.market-country:has(.is-live) .market-name')].map(e => e.innerText.replace('↗', '').trim()),
      heroLiveCount: document.querySelectorAll('.hero-live').length,
      marketsHeading: document.querySelector('#markets-title')?.innerText,
-     buddyLink: document.querySelector('.home-buddy .button')?.getAttribute('href'),
+     singaporeLink: document.querySelector('.home-sg .button')?.getAttribute('href'),
      heroProductLink: document.querySelector('.hero-actions .button-yellow')?.getAttribute('href'),
      heroProductLabel: document.querySelector('.hero-actions .button-yellow')?.innerText.trim(),
      singaporeImpactCount: document.querySelectorAll('.singapore-impact').length,
      impactHeading: document.querySelector('#impact h2')?.textContent,
      products: box(document.querySelector('#products')),
-     buddyProduct: box(document.querySelector('.home-buddy')),
+     singaporeProduct: box(document.querySelector('.home-sg')),
      flags: [...document.querySelectorAll('.market-flag img')].map(e => ({ ...box(e), src: e.currentSrc, aspect: e.naturalWidth / e.naturalHeight, fit: getComputedStyle(e).objectFit })),
      marketItems: [...document.querySelectorAll('.market-flags>li')].map(box),
      hero: box(document.querySelector('.global-hero')),
@@ -57,7 +57,7 @@ const output = process.env.AALOPRO_VERIFY_OUTPUT || path.join(root, 'reports/hom
    assert.deepEqual(state.liveMarkets, ['Bangladesh', 'Singapore']);
    assert.equal(state.heroLiveCount, 0);
    assert.equal(state.marketsHeading, 'Live in Bangladesh and Singapore');
-   assert.equal(state.buddyLink, 'https://play.google.com/store/apps/details?id=com.aalopro.sg.aaloapp');
+   assert.equal(state.singaporeLink, 'https://play.google.com/store/apps/details?id=com.aalopro.sg.aaloapp');
    assert.equal(state.heroProductLink, '/aaloapp/');
    assert.equal(state.heroProductLabel, 'Explore AaloApp');
    assert.equal(state.singaporeImpactCount, 0);
@@ -75,10 +75,10 @@ const output = process.env.AALOPRO_VERIFY_OUTPUT || path.join(root, 'reports/hom
     assert.ok(Math.abs((items[3].x + items[5].x + items[5].width) / 2 - width / 2) < 2, 'Second flag row is not centred');
    }
    assert.deepEqual(state.productOrder, ['aaloapp', 'aalodot']);
-   assert.ok(state.buddyProduct.y + state.buddyProduct.height <= state.productCards[0].y, 'Buddy must lead the product section without overlap');
+   assert.ok(state.singaporeProduct.y + state.singaporeProduct.height <= state.productCards[0].y, 'Miss Aalo must lead the product section without overlap');
    assert.deepEqual(state.productButtons, ['Explore AaloApp', 'Explore AaloDot']);
    assert.equal(state.benefits, 4); assert.equal(state.testimonials, 3); assert.equal(state.stats, 4);
-   assert.match(state.appAvailability, /available on Android/);
+   assert.match(state.appAvailability, /Available on Android/);
    if (width > 720) assert.ok(Math.abs(state.productCards[0].y - state.productCards[1].y) < 1, 'Desktop product cards must sit side by side');
    else assert.ok(state.productCards[1].y >= state.productCards[0].y + state.productCards[0].height, 'Mobile product cards must stack without overlap');
    assert.equal(state.removedFooterText, false);
@@ -87,7 +87,7 @@ const output = process.env.AALOPRO_VERIFY_OUTPUT || path.join(root, 'reports/hom
    assert.equal(new URL(page.url()).pathname, '/aaloapp/');
    await page.goBack();
    await page.locator('#classic-content .app-card .button').click();
-   const play = new URL(await page.locator('#ask-ms-aalo .app-choice-actions a').getAttribute('href'));
+   const play = new URL(await page.locator('#aalo-apa .app-choice-actions a').getAttribute('href'));
    assert.equal(play.hostname, 'play.google.com'); assert.equal(play.searchParams.get('id'), 'com.aalopro.bd.aaloapp');
    await page.goBack();
    await page.locator('.global-hero').getByRole('link', { name: 'Explore AaloDot', exact: true }).click();
@@ -104,9 +104,9 @@ const output = process.env.AALOPRO_VERIFY_OUTPUT || path.join(root, 'reports/hom
     assert.equal(await page.locator('main').evaluate(e => e.inert), false);
     assert.equal(new URL(page.url()).hash, '#products');
    }
-   await page.locator('.market-country[href="/lets-ask-buddy/"]').click();
-   assert.equal(new URL(page.url()).pathname, '/lets-ask-buddy/');
-   assert.equal(new URL(await page.locator('.buddy-primary-action').getAttribute('href')).searchParams.get('id'), 'com.aalopro.sg.aaloapp');
+   await page.locator('.market-country[href="/miss-aalo/"]').click();
+   assert.equal(new URL(page.url()).pathname, '/miss-aalo/');
+   assert.equal(new URL(await page.locator('.sg-primary-action').getAttribute('href')).searchParams.get('id'), 'com.aalopro.sg.aaloapp');
    await page.goBack();
    await page.locator('.market-country[href="/bangladesh/en/"]').click();
    assert.equal(new URL(page.url()).pathname, '/bangladesh/en/');

@@ -1,7 +1,7 @@
 // Progressive enhancement: the full promise stays readable without JavaScript.
-const buddyPromise = document.querySelector('.buddy-promise');
-const buddyMotion = matchMedia('(prefers-reduced-motion: reduce)');
-if (buddyPromise && !buddyMotion.matches && 'IntersectionObserver' in window) {
+const sgPromise = document.querySelector('.sg-promise');
+const sgMotion = matchMedia('(prefers-reduced-motion: reduce)');
+if (sgPromise && !sgMotion.matches && 'IntersectionObserver' in window) {
   let wordIndex = 0;
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -10,12 +10,12 @@ if (buddyPromise && !buddyMotion.matches && 'IntersectionObserver' in window) {
       observer.unobserve(entry.target);
     });
   }, { rootMargin: '0px 0px -15% 0px' });
-  buddyPromise.querySelectorAll('h2 > span').forEach(line => {
+  sgPromise.querySelectorAll('h2 > span').forEach(line => {
     const fragment = document.createDocumentFragment();
     line.textContent.split(' ').forEach((word, index) => {
       if (index) fragment.append(' ');
       const span = document.createElement('span');
-      span.className = 'buddy-word';
+      span.className = 'sg-word';
       span.textContent = word;
       span.style.transitionDelay = `${wordIndex++ * 60}ms`;
       fragment.append(span);
@@ -23,11 +23,11 @@ if (buddyPromise && !buddyMotion.matches && 'IntersectionObserver' in window) {
     });
     line.replaceChildren(fragment);
   });
-  buddyPromise.classList.add('is-animated');
-  buddyMotion.addEventListener('change', event => {
+  sgPromise.classList.add('is-animated');
+  sgMotion.addEventListener('change', event => {
     if (event.matches) {
       observer.disconnect();
-      buddyPromise.classList.remove('is-animated');
+      sgPromise.classList.remove('is-animated');
     }
   });
 }

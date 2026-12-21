@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 -15 680 680" role="img" aria-labelledby="title">
   <title id="title">Aalo</title>
-  <style>@media (prefers-color-scheme: dark) { svg { color: #ffca08; } }</style>
+  <style>@media (prefers-color-scheme: dark) { svg { color: #FFCE00; } }</style>
   <g id="bulb" fill="currentColor">
     <path d="M238 34 A32 32 0 1 1 302 34 L296 126 A26 26 0 0 1 244 126Z"/>
     <path d="M88 130 A31 31 0 1 1 135 90 L175 148 A26 26 0 0 1 135 181Z"/>

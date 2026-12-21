@@ -20,13 +20,12 @@
   --space-100:12px;--space-200:16px;--space-300:24px;--space-400:32px;
   --space-500:40px;--space-600:48px;--space-700:64px;--space-800:80px;--space-900:96px;
   --ease-out:cubic-bezier(.22,1,.36,1);
-  --ink:#181818;--muted:#626262;--line:#e5e5e5;
 }
 .heading-1{font:var(--heading-1)}.heading-2{font:var(--heading-2)}.heading-3{font:var(--heading-3)}.heading-4{font:var(--heading-4)}.heading-5{font:var(--heading-5)}.heading-6{font:var(--heading-6)}
 .title-2{font:var(--title-2)}.body-1{font:var(--body-1)}.body-3{font:var(--body-3)}.body-6{font:var(--body-6)}.button-md{font:var(--button-md)}.button-sm{font:var(--button-sm)}.caption-3{font:var(--caption-3)}.caption-5{font:var(--caption-5)}
 body{font-family:var(--font-body)}
 .header-marker{position:absolute;top:12px;left:0;width:1px;height:1px;pointer-events:none}
-.not-found-page{min-height:100dvh;display:flex;flex-direction:column;background:#fffdf7}
+.not-found-page{min-height:100dvh;display:flex;flex-direction:column;background:#fff}
 .not-found-header{padding-block:24px;background:var(--yellow)}
 .not-found-content{padding-block:80px;flex:1}
 .not-found-content h1{font:var(--heading-1);max-width:680px;letter-spacing:-.04em}
@@ -42,12 +41,12 @@ p,blockquote{ text-wrap:pretty }
 .button{font:var(--button-md);padding:8px 12px;gap:12px;min-height:48px;border-radius:8px;box-shadow:none;transition:transform 500ms var(--ease-out),background-color 300ms var(--ease-out),color 300ms var(--ease-out)}
 .button:hover{box-shadow:none;transform:translateY(-2px)}
 .button:active{transform:translateY(1px) scale(.98)}
-.button-dark{background:#181818}.button-dark:hover{background:#313131}
+.button-dark{background:var(--ink)}.button-dark:hover{background:var(--ink)}
 .button .icon,.menu-toggle>span{transition:transform 500ms var(--ease-out)}
 .header-cta{font:var(--button-sm);padding:8px 16px}
-.feature-badge,.benefit-badge{box-shadow:none;background:#fff9e5;border:0;border-radius:8px}
+.feature-badge,.benefit-badge{box-shadow:none;background:#fff;border:0;border-radius:8px}
 .feature-badge::before,.benefit-badge::before{display:none}
-.site-footer{background:#181818;padding-block:48px}
+.site-footer{background:var(--ink);padding-block:48px}
 .footer-content{align-items:flex-start;gap:32px}.footer-details{font:var(--caption-5);line-height:1.75}
 /* The transparent wordmark keeps the proportions of the supplied SVG. */
 .header-brand,.footer-brand{display:block;inline-size:160px;max-inline-size:100%}
@@ -67,18 +66,18 @@ p,blockquote{ text-wrap:pretty }
 .home-page .section-kicker{font:var(--caption-3);letter-spacing:.12em;margin-top:0;margin-bottom:16px}
 
 /* Hero: retain the founder's full-screen image, headline and yellow accent. */
-.home-page .hero{background:#181818}
+.home-page .hero{background:var(--ink)}
 .home-page #hero-title{font:var(--heading-1);letter-spacing:-.045em;max-width:680px}
 .home-page .hero-copy{width:49%;max-width:680px}
 .home-page .hero-eyebrow{font:var(--caption-3);letter-spacing:.12em;margin-bottom:24px;gap:12px}
-.home-page .hero-description{font:var(--title-2);max-width:420px;margin-top:24px;color:#e2e2dd}
+.home-page .hero-description{font:var(--title-2);max-width:420px;margin-top:24px;color:#fff}
 .home-page .hero-actions{gap:16px;margin-top:32px}
 .home-page .hero-actions .button{font:var(--button-md);padding:8px 16px;min-height:48px;border-radius:8px}
 .home-page .hero-actions .button-outline{border-color:transparent;padding-inline:8px;text-decoration:underline;text-underline-offset:6px}
 .home-page .hero-actions .button-outline:hover{background:transparent;color:var(--yellow)}
-.hero-proof{font:var(--caption-3);margin-top:24px;color:#e2e2dd}
+.hero-proof{font:var(--caption-3);margin-top:24px;color:#fff}
 .hero-proof strong{color:#fff;font-weight:700}
-.home-page .origin{font:var(--caption-3);font-weight:700;gap:12px;padding-top:24px;margin-block:24px;border:0;color:#e2e2dd}
+.home-page .origin{font:var(--caption-3);font-weight:700;gap:12px;padding-top:24px;margin-block:24px;border:0;color:#fff}
 
 /* Products: align the comparison and let content determine the card height. */
 .home-page .products{padding-block:80px 96px}
@@ -89,11 +88,11 @@ p,blockquote{ text-wrap:pretty }
 .home-page .product-overview{font:var(--body-3);max-width:760px;margin-bottom:40px}
 .home-page .product-grid{gap:24px}
 .home-page .product-card{display:grid;grid-template-columns:minmax(0,1fr) 168px;grid-template-rows:1fr auto;gap:32px 16px;align-items:center;min-height:0;padding:32px;border:0;border-radius:16px;overflow:visible;isolation:auto}
-.home-page .app-card{background:#fff9e5}.home-page .dot-card{background:#f5f5f5}
+.home-page .app-card{background:#fff}.home-page .dot-card{background:#fff}
 .home-page .product-copy{grid-column:1;grid-row:1;min-width:0;pointer-events:auto}
 .home-page .product-card .app-brand,.home-page .product-card .dot-brand{width:240px;max-width:100%;height:80px}
 .home-page .product-card .app-brand{overflow:visible}
-.home-page .product-card .dot-brand{--logo-offset:-27px}
+
 .home-page .feature-list{margin-top:24px;gap:16px}
 .home-page .feature-list li{font:var(--body-6);font-weight:500;gap:12px;max-width:none}
 .home-page .feature-badge{width:32px;height:32px;background:none;border:0;box-shadow:none}
@@ -117,7 +116,7 @@ p,blockquote{ text-wrap:pretty }
 .step-list p{font:var(--body-3);color:var(--muted);margin-top:12px;max-width:36ch}
 
 /* Impact and benefits use open layouts and flat surfaces. */
-.home-page .impact{background:#faf8f1;min-height:480px}
+.home-page .impact{background:#fff;min-height:480px}
 .home-page .impact::after{display:none}
 .home-page .impact-image{width:40%;object-position:70% center;z-index:0}
 .home-page .impact-content{position:relative;padding-block:64px;z-index:1}
@@ -138,7 +137,7 @@ p,blockquote{ text-wrap:pretty }
 .home-page .why-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;text-align:left}
 .home-page .why-grid article{padding:0}
 .home-page .why-grid article::before{display:none}
-.home-page .benefit-badge{width:48px;height:48px;margin-bottom:16px;background:#fff9e5;border:0;box-shadow:none;border-radius:8px}
+.home-page .benefit-badge{width:48px;height:48px;margin-bottom:16px;background:#fff;border:0;box-shadow:none;border-radius:8px}
 .home-page .benefit-icon{width:32px;height:32px}
 .home-page .why-grid h3{font:var(--heading-6);letter-spacing:-.02em}
 .home-page .why-grid p{font:var(--body-6);margin-top:8px}
@@ -156,7 +155,7 @@ p,blockquote{ text-wrap:pretty }
 .home-page .testimonial{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding:0;background:none;box-shadow:none;border:0;border-radius:0}
 .home-page .testimonial>img{width:64px;height:64px;border-radius:16px}
 .home-page .testimonial blockquote{font:var(--title-2);color:var(--ink);min-height:84px;max-width:32ch}
-.home-page .stars{font-size:1rem;line-height:1.5;color:#896900;margin-block:16px 8px}
+.home-page .stars{font-size:1rem;line-height:1.5;color:var(--ink);margin-block:16px 8px}
 .home-page .testimonial strong{font:var(--body-1)}
 .home-page .testimonial figcaption>span{font:var(--caption-5);margin-top:4px}
 .home-page .markets{padding-block:0 80px}
@@ -165,7 +164,7 @@ p,blockquote{ text-wrap:pretty }
 .home-page .country-list>li{font:var(--body-6);gap:12px}
 .home-page .flag{height:32px;border-radius:4px;box-shadow:none}
 
-.home-faq{background:#f5f5f5;padding-block:80px}
+.home-faq{background:#fff;padding-block:80px}
 .home-faq-layout{display:grid;grid-template-columns:.65fr 1.35fr;gap:64px}
 .home-faq h2{font:var(--heading-3);max-width:300px}
 .home-faq-intro>p:last-child{font:var(--body-3);margin-top:24px;color:var(--muted)}
@@ -250,7 +249,7 @@ p,blockquote{ text-wrap:pretty }
   .home-page .product-overview{font:var(--body-6);margin-bottom:32px;text-align:left}
   .home-page .product-card{padding:24px 16px;grid-template-columns:minmax(0,1fr) 112px;gap:24px 8px}
   .home-page .product-card .app-brand,.home-page .product-card .dot-brand{width:208px;height:72px}
-  .home-page .product-card .dot-brand{--logo-offset:-22px}
+
   .home-page .app-preview{width:104px}
   .home-page .feature-list{gap:12px;margin-top:16px}
   .home-page .feature-list li{font:var(--caption-5);font-weight:500;gap:8px}
@@ -312,7 +311,7 @@ p,blockquote{ text-wrap:pretty }
 .google-play-link img{inline-size:100%;block-size:auto;object-fit:contain}
 .google-play-link:hover{transform:translateY(-2px)}
 .google-play-link:active{transform:scale(.98)}
-.google-play-link:focus-visible{outline:3px solid #1476a5;outline-offset:4px}
+.google-play-link:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .home-page .hero-actions,.detail-actions{align-items:center}
 @media(prefers-reduced-motion:reduce){.google-play-link{transition:none}.google-play-link:hover,.google-play-link:active{transform:none}}
 @media(forced-colors:active){.google-play-link{outline:1px solid LinkText}.google-play-link:focus-visible{outline:3px solid Highlight}}
@@ -330,3 +329,11 @@ p,blockquote{ text-wrap:pretty }
 @media(min-width:961px){.global-header .nav-actions{display:none}}
 @media(min-width:961px) and (max-width:1100px){.global-header .navigation{gap:24px}.global-header .nav-links{gap:16px;font-size:1rem}}
 @media(max-width:960px){.global-header .nav-links{margin-inline-start:0}.global-header .navigation{gap:16px}}
+
+/* The complete Bangladesh splash fills the display without stretching. */
+@font-face{font-family:"Aalo Bangla";src:url("assets/fonts/noto-sans-bengali.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+0980-09FF}
+.splash-phone{display:block;position:relative;inline-size:100%;padding:3%;background:var(--ink);border-radius:16% / 8%;box-shadow:0 12px 24px #00000022}
+.splash-phone img{display:block;inline-size:100%;block-size:auto;border-radius:14% / 7%}
+.splash-phone::before,.splash-phone::after{content:"";position:absolute;inset-inline-start:50%;transform:translateX(-50%);background:var(--ink);border-radius:999px}
+.splash-phone::before{inset-block-start:3%;inline-size:23%;block-size:2.7%}
+.splash-phone::after{inset-block-end:2.8%;inline-size:32%;block-size:.8%}

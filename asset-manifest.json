@@ -34,7 +34,7 @@
     {
       "file": "assets/favicon.svg",
       "bytes": 946,
-      "sha256": "a91cd9fdf3239fb07aa15d17c7b210ca98f24fa88369f7cb81d5e6e380365762",
+      "sha256": "7ee8e2c3076d90a078e10b20752d95b8a33da02d6c501c67ad14bc703a504de0",
       "width": 680,
       "height": 680,
       "hasAlpha": true,
@@ -413,7 +413,7 @@
     {
       "file": "assets/icons/advantages.svg",
       "bytes": 3078,
-      "sha256": "95d7dc9d7b561c0c7a7f8373ea4ff1e2a04fd0a6a8de5ff2c229935a99d144e6",
+      "sha256": "1c85c67111df3295ea88774192cc4b8f03387ba580d34b492f26eb7db4b4105f",
       "source": "https://github.com/phosphor-icons/core",
       "license": "MIT",
       "processing": "Phosphor duotone paths retained; accent layer changed to AaloPro yellow. Four symbols: wifi-slash, hand-coins, sliders-horizontal, book-open-text."
@@ -481,72 +481,6 @@
       "sha256": "0fce8a37bdf75b5b4bc44b78552578c7bb88d7e074eb0adec909def5c9f80a41",
       "source": "assets/products/aalodot-enhanced-20261201.png",
       "processing": "Full-canvas responsive resize, WebP quality 96, smart chroma subsampling. No cropping or additional sharpening."
-    },
-    {
-      "file": "assets/products/buddy/icon.webp",
-      "storeAsset": "icon",
-      "width": 256,
-      "height": 256,
-      "bytes": 9002,
-      "sha256": "2387345377bc296f11850bfe4dd952a81193234581d1ebb12932321ec30c62a2",
-      "source": "https://play.google.com/store/apps/details?id=com.aalopro.sg.aaloapp&hl=en&gl=SG",
-      "retrieved": "2026-12-15",
-      "processing": "Official icon and screenshots, full canvas preserved; resized without enlargement and encoded as WebP."
-    },
-    {
-      "file": "assets/products/buddy/welcome.webp",
-      "storeAsset": "screen-1",
-      "width": 567,
-      "height": 1200,
-      "bytes": 81474,
-      "sha256": "df4a272ad0301cc0821c2fc2e0240f7095ebff688173a1be6ab65e03d173ef99",
-      "source": "https://play.google.com/store/apps/details?id=com.aalopro.sg.aaloapp&hl=en&gl=SG",
-      "retrieved": "2026-12-15",
-      "processing": "Official icon and screenshots, full canvas preserved; resized without enlargement and encoded as WebP."
-    },
-    {
-      "file": "assets/products/buddy/word.webp",
-      "storeAsset": "screen-3",
-      "width": 568,
-      "height": 1198,
-      "bytes": 76386,
-      "sha256": "260d719009fb287dacf8bb5d0cb05e2228271b01df63995ffb2e80dd769cdf1f",
-      "source": "https://play.google.com/store/apps/details?id=com.aalopro.sg.aaloapp&hl=en&gl=SG",
-      "retrieved": "2026-12-15",
-      "processing": "Official icon and screenshots, full canvas preserved; resized without enlargement and encoded as WebP."
-    },
-    {
-      "file": "assets/products/buddy/practice.webp",
-      "storeAsset": "screen-4",
-      "width": 569,
-      "height": 1200,
-      "bytes": 93094,
-      "sha256": "459bdcb4e7f820045cf3335f5be18a4e6a6e2d5fc0d42ed5e61d77faca4cf6e2",
-      "source": "https://play.google.com/store/apps/details?id=com.aalopro.sg.aaloapp&hl=en&gl=SG",
-      "retrieved": "2026-12-15",
-      "processing": "Official icon and screenshots, full canvas preserved; resized without enlargement and encoded as WebP."
-    },
-    {
-      "file": "assets/products/buddy/homepage-artwork.webp",
-      "width": 862,
-      "height": 1824,
-      "bytes": 127964,
-      "sha256": "ecbbce2842f210371fe190710a9145d2316373c9311cc33670d0dafe27d0a264",
-      "source": "User-provided attachment 791076a8-d92e-4265-916d-89315a878664.png",
-      "sourceSha256": "5379c9d48d4b89352c240063bf3b560768ce022885961e6eecfee71959d5b101",
-      "received": "2026-12-15",
-      "processing": "Full canvas and original 862 by 1824 dimensions preserved; encoded as WebP at quality 90. No cropping or changes to the artwork."
-    },
-    {
-      "file": "assets/products/buddy/homepage-phone.webp",
-      "width": 1672,
-      "height": 941,
-      "bytes": 138888,
-      "sha256": "d7bdf1039be71ebfd1a09332ab02c869dd49b4ccc843b9ce6827bcde6741ff59",
-      "source": "User-provided attachment 7018571c-2dab-4803-be07-5728253590bb.png",
-      "sourceSha256": "9f667c2fd51049f1f6c0e47f81c65d768f2684ef384da3896f5c7c027c85f8b2",
-      "received": "2026-12-15",
-      "processing": "Original 1672 by 941 canvas preserved; encoded as WebP at quality 90 for website delivery."
     },
     {
       "file": "assets/brand/aalo-horizontal.svg",
@@ -664,6 +598,68 @@
       "hasAlpha": false,
       "source": "assets/videos/aalodot-aalo-preview.mp4",
       "processing": "Poster from the updated first frame."
+    },
+    {
+      "file": "assets/products/miss-aalo-primary-chinese.webp",
+      "bytes": 183990,
+      "sha256": "291bf7462a3d5c70b3c2b67789c46464cf2d191f6331ced0a17710f9f5b4f5e6",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "source": "Founder supplied Aalo teacher app on silver iPhone.png",
+      "sourceSha256": "95b36ad73dc756603da5c2d8af93741ad9ca06d082743aa4d20a81664606cead",
+      "processing": "Full canvas encoded as WebP at original size."
+    },
+    {
+      "file": "assets/brand/aaloapp.svg",
+      "bytes": 3948,
+      "sha256": "36787e351ede36d2aca3bfe2040ab4449ea00999b26c0bfbe34c1c0aa4e4eb07",
+      "width": 2192,
+      "height": 548,
+      "hasAlpha": true,
+      "source": "Founder supplied aaloapp.svg",
+      "processing": "Original transparent SVG paths. Product accent set to the approved yellow #FFCE00."
+    },
+    {
+      "file": "assets/brand/aalodot.svg",
+      "bytes": 3787,
+      "sha256": "cc90d5c60e260f3a95de1aea5c986d4932bee915a0d5ff7ca2a6e0a788af354f",
+      "width": 2096,
+      "height": 548,
+      "hasAlpha": true,
+      "source": "Founder supplied aalodot.svg",
+      "processing": "Original transparent SVG paths. Product accent set to the approved yellow #FFCE00."
+    },
+    {
+      "file": "assets/products/aalo-apa-primary-learning.webp",
+      "bytes": 317816,
+      "sha256": "ae859d985d68ab5b6452573491ce93c84c344f1595ecc0a8e68378f3aa6a5ecb",
+      "width": 862,
+      "height": 1824,
+      "hasAlpha": false,
+      "source": "Founder supplied Aalo Apa’s Magical Bangladesh Lesson.png",
+      "sourceSha256": "bf73eec76227a8cec6ad8a1caaa2c08a573cbf3832cff2b2eb4265bce50ec42a",
+      "processing": "Whole splash screen encoded as WebP at its original dimensions."
+    },
+    {
+      "file": "assets/brand/aaloapp-share.png",
+      "bytes": 11902,
+      "sha256": "1f50d192f633a5fb433bc0ddb7db0184c8a29fd99f12848176b07938a77b70f1",
+      "width": 1200,
+      "height": 630,
+      "hasAlpha": false,
+      "source": "assets/brand/aaloapp.svg",
+      "processing": "White social preview rendered in Chrome using the supplied SVG."
+    },
+    {
+      "file": "assets/brand/aalodot-share.png",
+      "bytes": 11888,
+      "sha256": "af7eeb5315c6b395559ffc81a5d6a169e4170a2e9b66d3aba2efa26505acf9c7",
+      "width": 1200,
+      "height": 630,
+      "hasAlpha": false,
+      "source": "assets/brand/aalodot.svg",
+      "processing": "White social preview rendered in Chrome using the supplied SVG."
     }
   ]
 }

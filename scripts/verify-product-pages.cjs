@@ -4,7 +4,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const base = process.argv[2] || 'http://127.0.0.1:8080/';
-const routes = ['', 'aaloapp/', 'aalodot/', 'lets-ask-buddy/'];
+const routes = ['', 'aaloapp/', 'aalodot/', 'miss-aalo/'];
 
 (async () => {
   const browser = await chromium.launch({ headless: true, channel: 'chrome' });
@@ -49,7 +49,19 @@ const routes = ['', 'aaloapp/', 'aalodot/', 'lets-ask-buddy/'];
         if (route) {
           assert.ok(result.schemaTypes.includes('BreadcrumbList'));
           if (route === 'aaloapp/') {
-            assert.deepEqual(await page.locator('.app-choice h3').allTextContents(), ['Ask Ms. Aalo', 'Let’s Ask Buddy']);
+            const phone = page.locator('.detail-hero .splash-phone img');
+            assert.match(await phone.getAttribute('src'), /aalo-apa-primary-learning\.webp$/);
+            const art = await phone.boundingBox();
+            const copy = await page.locator('.detail-hero-copy').boundingBox();
+            assert.ok(width > 760 ? art.x + art.width <= copy.x : art.y >= copy.y + copy.height, 'AaloApp hero order');
+            const accent = page.locator('.detail-hero h1 mark');
+            assert.equal(await accent.innerText(), 'On your phone.');
+            assert.deepEqual(await accent.evaluate(el => {
+              const style = getComputedStyle(el);
+              return [style.color, style.backgroundColor, el.clientHeight < 2 * parseFloat(style.lineHeight)];
+            }), ['rgb(0, 0, 0)', 'rgb(255, 206, 0)', true]);
+            assert.deepEqual(await page.locator('.app-choice h3').allTextContents(), ['Aalo Apa: Primary Learning 🇧🇩', 'Miss Aalo: Primary Chinese 🇸🇬']);
+            assert.deepEqual(await page.locator('.app-choice-audience').allTextContents(), ['আলো আপা: প্রাথমিক শিক্ষা', '阿洛老师：小学华文']);
             assert.equal(await page.locator('.detail-hero a[href*="play.google.com"]').count(), 0);
             assert.equal(await page.locator('a[href*="play.google.com"]').count(), 2);
             const downloads = await page.locator('.app-choice-actions a').evaluateAll(links => links.map(a => new URL(a.href).searchParams.get('id')));
@@ -57,12 +69,13 @@ const routes = ['', 'aaloapp/', 'aalodot/', 'lets-ask-buddy/'];
             assert.equal(/secondary/i.test(await page.locator('main').textContent()), false);
             assert.equal(await page.locator('.detail-hero a[href="#editions"]').count(), 1);
           }
-          if (route === 'lets-ask-buddy/') {
-            const install = new URL(await page.locator('.buddy-primary-action').getAttribute('href'));
+          if (route === 'miss-aalo/') {
+            assert.match(await page.locator('.sg-hero-art img').getAttribute('src'), /miss-aalo-primary-chinese\.webp$/);
+            const install = new URL(await page.locator('.sg-primary-action').getAttribute('href'));
             assert.equal(install.hostname, 'play.google.com');
             assert.equal(install.searchParams.get('id'), 'com.aalopro.sg.aaloapp');
-            assert.match(await page.locator('.buddy-pilot').innerText(), /≈200/);
-            assert.match(await page.locator('.buddy-impact-note').innerText(), /have not yet been measured/);
+            assert.match(await page.locator('.sg-pilot').innerText(), /≈200/);
+            assert.match(await page.locator('.sg-impact-note').innerText(), /have not yet been measured/);
           }
           const questions = page.locator('.faq-list details');
           for (let i = 0; i < await questions.count(); i++) {
@@ -97,8 +110,8 @@ const routes = ['', 'aaloapp/', 'aalodot/', 'lets-ask-buddy/'];
     await page.goto(base);
     await page.getByRole('link', { name: 'Explore AaloApp', exact: false }).first().click();
     assert.ok(page.url().includes('/aaloapp/'));
-    assert.ok((await page.locator('main').textContent()).includes('Ask Ms. Aalo'));
-    assert.ok((await page.locator('main').textContent()).includes('Let’s Ask Buddy'));
+    assert.ok((await page.locator('main').textContent()).includes('Aalo Apa: Primary Learning'));
+    assert.ok((await page.locator('main').textContent()).includes('Miss Aalo: Primary Chinese'));
     await page.getByRole('link', { name: 'Explore AaloDot', exact: false }).click();
     assert.ok(page.url().includes('/aalodot/'));
     assert.ok((await page.locator('main').textContent()).includes('planning stage'));
